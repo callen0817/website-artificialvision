@@ -130,7 +130,7 @@ const Index = () => {
               </Reveal>
             ))}
           </div>
-          <p className="mt-7 text-sm text-muted-foreground">The broader ecosystem also includes scanAR hardware. <Link to="/contact" className="text-gold">Inquire about development and availability.</Link></p>
+          <p className="mt-7 text-sm text-muted-foreground">The broader ecosystem is powered by <Link to="/av-slam" className="text-gold">AV SLAM</Link> and includes <Link to="/scanar" className="text-gold">AV scanAR hardware &amp; mounts</Link>. <Link to="/contact" className="text-gold">Inquire about development and availability.</Link></p>
         </div>
       </section>
 

@@ -13,9 +13,8 @@ import { avHeroProduct } from "@/data/avHero";
 import NotFound from "@/pages/NotFound";
 import { avShutterProduct } from "@/data/avShutter";
 import ShutterImageSlider from "@/components/site/ShutterImageSlider";
-import { avIosProduct } from "@/data/avIos";
 
-const products = [...suiteProducts, avSortProduct, avShiftProduct, avToolsProduct, avHeroProduct, avShutterProduct, avIosProduct];
+const products = [...suiteProducts, avSortProduct, avShiftProduct, avToolsProduct, avHeroProduct, avShutterProduct];
 
 const AVSuite = () => {
   const [downloadPlugin, setDownloadPlugin] = React.useState<RevitPlugin | null>(null);
@@ -49,7 +48,7 @@ const AVSuite = () => {
             </h1>
             <p className="mt-7 text-muted-foreground leading-relaxed sm:text-lg">
               AV Synthesis is Artificial Vision's primary commercial software product and first major
-               commercial release. AV Scan brings universal spatial capture to the ecosystem. Our developing spatial applications carry raw capture
+               commercial release. AV Scan brings cross-platform, device-agnostic spatial capture powered by AV SLAM. Our developing spatial applications carry raw capture
               through structuring, alignment, classification, reconstruction, and delivery.
             </p>
           </div>
@@ -85,7 +84,7 @@ const AVSuite = () => {
                     src={product.image}
                     alt={`${product.name} — ${product.tagline}`}
                     loading="lazy"
-                    className={["av-hero", "av-ios"].includes(product.id) ? "h-auto w-full object-contain" : `h-[420px] w-full ${["av-scan", "av-synthesis", "av-tools", "av-sort", "av-shift"].includes(product.id) ? "object-contain" : "object-cover"}`}
+                    className={product.id === "av-hero" ? "h-auto w-full object-contain" : `h-[420px] w-full ${["av-scan", "av-synthesis", "av-tools", "av-sort", "av-shift"].includes(product.id) ? "object-contain" : "object-cover"}`}
                   />}
                   {product.imageCaption && <p className="label-mono border-t border-border px-6 py-4 text-muted-foreground">{product.imageCaption}</p>}
                 </Reveal>
@@ -93,7 +92,7 @@ const AVSuite = () => {
                 <Reveal delay={100} className={flipped ? "lg:order-1" : ""}>
                   <div className="flex items-center gap-4">
                     <div className="flex h-12 w-12 items-center justify-center border border-border bg-surface">
-                      <img src={product.logo} alt="" aria-hidden className={`${product.id === "av-ios" ? "h-9 w-9" : "h-6 w-6"} object-contain ${["av-hero", "av-shutter-360"].includes(product.id) ? "invert" : ""}`} />
+                      <img src={product.logo} alt="" aria-hidden className={`h-6 w-6 object-contain ${["av-hero", "av-shutter-360"].includes(product.id) ? "invert" : ""}`} />
                     </div>
                     <span className="label-mono text-gold">{product.stage}</span>
                   </div>

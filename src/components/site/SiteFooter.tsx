@@ -14,7 +14,7 @@ const productColumns = [
   [
     { label: "AV Hero", to: "/av-suite#av-hero" },
     { label: "AV Shutter 360", to: "/av-suite/av-shutter-360" },
-    { label: "AV iOS", to: "/av-suite/av-ios" },
+    { label: "AV SLAM", to: "/av-slam" },
     { label: "AV Structure", to: "/av-suite#av-structure" },
     { label: "AV Snap", to: "/av-suite#av-snap" },
     { label: "AV Segment", to: "/av-suite#av-segment" },
@@ -22,7 +22,6 @@ const productColumns = [
 ];
 
 const companyLinks = [
-  { label: "Technology", to: "/technology" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
   { label: "Resources / Insights", to: "/insights" },

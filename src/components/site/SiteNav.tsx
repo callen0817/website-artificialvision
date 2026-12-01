@@ -10,7 +10,7 @@ const links = [
   { label: "Home", to: "/" },
   { label: "scanAR", to: "/scanar" },
   { label: "AV Suite", to: "/av-suite" },
-  { label: "Technology", to: "/technology" },
+  { label: "AV SLAM", to: "/av-slam" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
   { label: "Insights", to: "/insights" },

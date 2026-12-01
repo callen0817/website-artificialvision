@@ -11,7 +11,7 @@ export default function ShutterImageSlider() {
 
   return (
     <div role="region" aria-label="AV Shutter 360 product photos">
-      <div className="flex aspect-square w-full items-center justify-center bg-background">
+      <div className="flex aspect-square w-full items-center justify-center bg-white p-4">
         <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-contain" />
       </div>
       <div className="space-y-4 border-t border-border px-5 py-4">

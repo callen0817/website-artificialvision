@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import Index from "./pages/Index";
 import ScanAR from "./pages/ScanAR";
 import AVSuite from "./pages/AVSuite";
-import Technology from "./pages/Technology";
+import AVSlam from "./pages/AVSlam";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -48,8 +48,10 @@ const App = () => (
         <Route path="/insights" element={<Insights />} />
         <Route path="/scanar" element={<ScanAR />} />
         <Route path="/av-suite" element={<AVSuite />} />
+        <Route path="/av-suite/av-ios" element={<Navigate to="/scanar#scanar-m" replace />} />
         <Route path="/av-suite/:productId" element={<AVSuite />} />
-        <Route path="/technology" element={<Technology />} />
+        <Route path="/av-slam" element={<AVSlam />} />
+        <Route path="/technology" element={<Navigate to="/av-slam" replace />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/products" element={<Navigate to="/av-suite" replace />} />
