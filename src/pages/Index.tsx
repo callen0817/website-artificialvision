@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Cpu, Layers, Radar, Boxes, Building2, Factory, Route as RouteIcon, Warehouse } from "lucide-react";
+import { ArrowRight, Cpu, Layers, Radar, Boxes, Building2, Factory, Route as RouteIcon, Warehouse, Mail } from "lucide-react";
 import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import SynthesisActions from "@/components/site/SynthesisActions";
@@ -8,9 +8,19 @@ import { philosophy, synthesisImage } from "@/data/synthesis";
 import { synthesisCapabilities } from "@/data/synthesisCapabilities";
 import Reveal from "@/components/site/Reveal";
 import showcaseLidar from "@/assets/showcase-lidar.jpg";
-import { suiteProducts } from "@/data/site";
+import { suiteProducts, mailtoInquiry } from "@/data/site";
 import { avToolsProduct, revitPlugins } from "@/data/avTools";
 import { avSortProduct, avShiftProduct } from "@/data/avSortShift";
+import { scanarLineup } from "@/data/scanAR";
+
+const scanarM = scanarLineup[0];
+
+const scanarMHighlights = [
+  ["96 ch · 360° × 90°", "RoboSense Airy LiDAR"],
+  ["856,320 pts/s", "10 Hz · 60 m max / 30 m @ 10%"],
+  ["1/4-20 Mount", "Handheld · Backpack · Hardhat · Tripod"],
+  ["AV SLAM + AV Scan", "iPhone & iPad · Local processing"],
+];
 
 const capabilities = [
   { icon: Radar, title: "Sensing", body: "Hemispherical LiDAR, global shutter imaging, dual-antenna RTK and IMU fusion captured while walking the site." },
@@ -32,10 +42,87 @@ const Index = () => {
       <SiteNav />
 
       <main>
-      <section className="relative overflow-hidden pt-28 pb-14 lg:pt-36 lg:pb-16">
+      {/* FEATURED HERO — AV SCANAR M */}
+      <section className="relative overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-24">
+        <div className="absolute inset-0 grid-lines opacity-60 pointer-events-none" />
+        <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10">
+          <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+            <div className="animate-fade-up">
+              <p className="label-mono text-gold">Artificial Vision · Featured Product · Powered by AV SLAM</p>
+              <h1 className="mt-6 font-display text-5xl tracking-[-0.03em] sm:text-7xl lg:text-8xl">
+                {scanarM.name}
+              </h1>
+              <p className="mt-6 font-display text-2xl sm:text-3xl leading-snug">
+                Bring your own compatible phone or tablet.
+                <br />
+                <span className="text-gold">Compact external LiDAR capture.</span>
+              </p>
+              <p className="mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
+                {scanarM.description}
+              </p>
+
+              <div className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-2">
+                {scanarMHighlights.map(([value, label]) => (
+                  <div key={value} className="bg-background px-5 py-4">
+                    <div className="font-display text-base font-medium text-foreground">{value}</div>
+                    <div className="mt-1 label-mono text-muted-foreground">{label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Button asChild size="lg">
+                  <a
+                    href={mailtoInquiry(
+                      "Inquiry: AV scanAR M — Featured Product",
+                      scanarM.emailIntro
+                    )}
+                  >
+                    <Mail className="h-4 w-4" />
+                    Inquire about AV scanAR M
+                    <ArrowRight />
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link to="/scanar#scanar-m">
+                    Explore AV scanAR M
+                    <ArrowRight />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="ghost">
+                  <Link to="/av-slam">
+                    Powered by AV SLAM
+                    <ArrowRight />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="border border-border bg-white">
+              <div className="p-4 sm:p-6">
+                <img
+                  src={scanarM.image}
+                  alt={scanarM.imageAlt}
+                  className="h-auto w-full object-contain"
+                />
+              </div>
+              <div className="border-t border-border bg-surface px-6 py-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <span className="label-mono text-muted-foreground">{scanarM.imageCaption}</span>
+                <span className="label-mono text-gold">{scanarM.badge}</span>
+              </div>
+              <p className="border-t border-border bg-background px-6 py-3.5 text-xs text-muted-foreground leading-relaxed">
+                {scanarM.disclaimer}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AV SYNTHESIS */}
+      <section className="relative overflow-hidden border-t border-border py-20 lg:py-28">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
           <p className="label-mono text-gold">Artificial Vision · First major commercial software release</p>
-          <h1 className="mt-7 font-display text-5xl sm:text-7xl lg:text-8xl">AV Synthesis</h1>
+          <h2 className="mt-7 font-display text-5xl sm:text-7xl lg:text-8xl">AV Synthesis</h2>
           <p className="mt-7 font-display text-2xl sm:text-4xl leading-snug">VDC finds problems before construction.<br /><span className="text-gold">AV finds them before VDC.</span></p>
           <p className="mt-7 max-w-3xl text-base sm:text-lg text-muted-foreground leading-relaxed">Turn construction drawings, specifications, schedules, requirements, issues, assumptions, and responsibilities into connected, evidence-backed Pre-VDC intelligence before downstream work depends on it.</p>
           <div className="mt-9"><SynthesisActions explore /></div>
@@ -80,15 +167,22 @@ const Index = () => {
             <p className="label-mono text-gold">Featured products</p>
             <h2 className="mt-5 font-display text-3xl leading-tight tracking-[-0.02em] sm:text-[2.6rem]">Start with these</h2>
           </Reveal>
-          <div className="mt-14 grid gap-px border border-border bg-border md:grid-cols-3">
+          <div className="mt-14 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { id: "av-synthesis", name: "AV Synthesis", logo: suiteProducts.find(p => p.id === "av-synthesis")?.logo, text: "Pre-VDC prepares the preconstruction. Verify, direct and clarify project requirements.", status: "Primary commercial product", to: "/av-synthesis" },
-              { id: "av-sort", name: avSortProduct.name, logo: avSortProduct.logo, text: avSortProduct.description, status: avSortProduct.status, to: "/av-sort" },
-              { id: "nf-xplode", name: revitPlugins[0].name, logo: revitPlugins[0].icon, text: "A free AV Tools Revit plugin that explodes nested families while keeping the scale you set.", status: "Free download", to: "/av-suite#av-tools" },
+              { id: "scanar-m", name: scanarM.name, logo: scanarM.image, wideThumb: true, text: scanarM.subtitle, status: "Featured hardware · Powered by AV SLAM", to: "/scanar#scanar-m" },
+              { id: "av-synthesis", name: "AV Synthesis", logo: suiteProducts.find(p => p.id === "av-synthesis")?.logo, wideThumb: false, text: "Pre-VDC prepares the preconstruction. Verify, direct and clarify project requirements.", status: "Primary commercial product", to: "/av-synthesis" },
+              { id: "av-sort", name: avSortProduct.name, logo: avSortProduct.logo, wideThumb: false, text: avSortProduct.description, status: avSortProduct.status, to: "/av-sort" },
+              { id: "nf-xplode", name: revitPlugins[0].name, logo: revitPlugins[0].icon, wideThumb: false, text: "A free AV Tools Revit plugin that explodes nested families while keeping the scale you set.", status: "Free download", to: "/av-suite#av-tools" },
             ].map((p, i) => (
               <Reveal key={p.id} delay={i * 70} className="group bg-background">
                 <Link to={p.to} className="flex h-full flex-col p-8 transition-colors hover:bg-surface">
-                  <img src={p.logo} alt="" aria-hidden className="h-16 w-16 object-contain" />
+                  {p.wideThumb ? (
+                    <div className="flex h-16 w-28 items-center justify-center border border-border bg-white p-1.5">
+                      <img src={p.logo} alt="" aria-hidden className="h-full w-full object-contain" />
+                    </div>
+                  ) : (
+                    <img src={p.logo} alt="" aria-hidden className="h-16 w-16 object-contain" />
+                  )}
                   <h3 className="mt-7 font-display text-xl tracking-tight">{p.name}</h3>
                   <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.text}</p>
                   <p className="mt-4 label-mono text-gold">{p.status}</p>

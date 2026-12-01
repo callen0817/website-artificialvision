@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const metadata: Record<string, [string, string]> = {
-  "/": ["Artificial Vision — AV Synthesis | Find your sense.", "AV Synthesis connects evidence-backed construction project intelligence before VDC begins. Artificial Vision develops software, AI, reality capture and hardware."],
+  "/": ["Artificial Vision — AV scanAR M & AV Synthesis | Find your sense.", "Meet AV scanAR M for compact external LiDAR capture on iPhone and iPad powered by AV SLAM, alongside AV Synthesis Pre-VDC construction project intelligence."],
   "/av-synthesis": ["AV Synthesis — Pre-VDC prepares the preconstruction | Artificial Vision", "Verify. Direct. Clarify. Explore evidence-backed project intelligence, connected responsibilities, and sheet-processing capacity with AV Synthesis."],
   "/av-sort": ["AV Sort — Batch PDF processing and sheet labeling | Artificial Vision", "Intelligent batch PDF processing, searchable PDF conversion, titleblock recognition and sheet labeling. Coming soon."],
   "/av-shift": ["AV Shift — Spatial data to structured models | Artificial Vision", "AI-assisted conversion of spatial data, point clouds and technical drawings into structured models and workflows. Coming soon."],
