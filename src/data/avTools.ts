@@ -1,40 +1,64 @@
 import toolsMark from "../assets/av-tools-logo.png";
 import nfXplodeMark from "../assets/av-nf-xplode.png";
+import avSnapMark from "../assets/av-snap-logo.png";
 import artwork from "../assets/av-tools-hero.jpg";
 import type { SuiteProduct } from "./site";
 
-const downloadUrl = new URL("../assets/nf-xplode-download.zip", import.meta.url).href;
+const nfXplodeDownloadUrl = new URL("../assets/nf-xplode-download.zip", import.meta.url).href;
+const avSnapRevitDownloadUrl = new URL("../assets/av-snap-revit-download.zip", import.meta.url).href;
 
 export interface RevitPlugin {
   id: string;
   name: string;
+  compatibility: string;
+  description: string;
   icon: string;
   price: number;
   downloadUrl: string | null;
+  downloadFileName?: string;
 }
 
-export const revitPlugins: RevitPlugin[] = [{
-  id: "nf-xplode",
-  name: "NF Xplode",
-  icon: nfXplodeMark,
-  price: 0,
-  downloadUrl,
-}];
+export const revitPlugins: RevitPlugin[] = [
+  {
+    id: "nf-xplode",
+    name: "NF Xplode",
+    compatibility: "Revit 2024–current · AV Tools ribbon",
+    description:
+      "Explodes nested Revit families into a simplified family while retaining the exact scale you have set.",
+    icon: nfXplodeMark,
+    price: 0,
+    downloadUrl: nfXplodeDownloadUrl,
+    downloadFileName: "NF-Xplode-Revit-Plugin.zip",
+  },
+  {
+    id: "av-snap-revit",
+    name: "AV Snap",
+    compatibility: "Revit 2024–current · Native C# (no pyRevit)",
+    description:
+      "Two-way rigid scan-to-BIM alignment directly inside Revit (Model to Cloud and Cloud to Model) with 360° Auto-Align, Control Points, Manual transforms, and .alignment.json interop.",
+    icon: avSnapMark,
+    price: 0,
+    downloadUrl: avSnapRevitDownloadUrl,
+    downloadFileName: "AV-Snap-Revit-2024-Current.zip",
+  },
+];
 
 export const avToolsProduct: SuiteProduct = {
   id: "av-tools",
   name: "AV Tools",
-  stage: "Tools — Revit plugins",
-  tagline: "Free tools for your Revit workflow",
+  stage: "Tools — Revit 2024–current ribbon",
+  tagline: "Unified Revit ribbon (2024–current) for all Artificial Vision Revit add-ins",
   logo: toolsMark,
   image: artwork,
-  imageCaption: "Modular family workflows · Conceptual illustration",
-  status: "Free to download and use",
-  description: "AV Tools is a growing collection of free Revit plugins. The first tool, NF Xplode, simplifies a Revit family by exploding its nested families while retaining the scale you have set.",
+  imageCaption: "Unified Revit 2024–current add-in ribbon · Conceptual illustration",
+  status: "Free to download and use · Autodesk Revit 2024–current",
+  description:
+    "AV Tools is a shared Autodesk Revit ribbon for Revit 2024 through current versions (2024, 2025, 2026, 2027+) that brings all Artificial Vision Revit add-in tools together in one tab. Install any tool individually and its installer automatically joins the shared AV Tools ribbon without overwriting your other AV add-ins.",
   features: [
-    "NF Xplode — simplify nested Revit families",
-    "Keep the desired scale without the nested family elements",
-    "Free to download and use",
+    "Single shared AV Tools ribbon tab for Autodesk Revit 2024–current",
+    "Native C# add-ins with multi-target builds (Revit 2024, 2025–2026, 2027+) — no pyRevit required",
+    "Modular installers that add or remove individual tools without affecting other AV Tools",
+    "Free to download and use across commercial and personal Revit workflows",
   ],
-  outputs: ["Simplified Revit families"],
+  outputs: ["Revit 2024–current", "Shared AV Tools ribbon", "Free add-ins"],
 };

@@ -1,20 +1,29 @@
 import { expect, test } from "bun:test";
-import { revitPlugins } from "./avTools";
+import { avToolsProduct, revitPlugins } from "./avTools";
 
-const downloadPath = new URL("../assets/nf-xplode-download.zip", import.meta.url);
+const nfXplodePath = new URL("../assets/nf-xplode-download.zip", import.meta.url);
+const avSnapPath = new URL("../assets/av-snap-revit-download.zip", import.meta.url);
 
-test("NF Xplode is free to download and use", () => {
-  const plugin = revitPlugins.find(plugin => plugin.id === "nf-xplode");
-  expect(plugin?.price).toBe(0);
+test("AV Tools offers free NF Xplode and AV Snap Revit 2024-current add-ins", () => {
+  expect(revitPlugins.map((plugin) => plugin.id)).toEqual(["nf-xplode", "av-snap-revit"]);
+  for (const plugin of revitPlugins) {
+    expect(plugin.price).toBe(0);
+    expect(plugin.description.length).toBeGreaterThan(20);
+  }
+  expect(avToolsProduct.description).toContain("Revit 2024");
 });
 
-test("only one plugin is offered initially", () => {
-  expect(revitPlugins.map(plugin => plugin.id)).toEqual(["nf-xplode"]);
-});
+test("NF Xplode and AV Snap download supplied repository ZIP archives", async () => {
+  const nfXplode = revitPlugins.find((plugin) => plugin.id === "nf-xplode");
+  const avSnap = revitPlugins.find((plugin) => plugin.id === "av-snap-revit");
 
-test("NF Xplode downloads the supplied repository ZIP", async () => {
-  expect(revitPlugins.find(plugin => plugin.id === "nf-xplode")?.downloadUrl).toBe(downloadPath.href);
-  const file = Bun.file(downloadPath);
-  expect(await file.exists()).toBe(true);
-  expect(file.size).toBe(1117629);
+  expect(nfXplode?.downloadUrl).toBe(nfXplodePath.href);
+  expect(avSnap?.downloadUrl).toBe(avSnapPath.href);
+
+  const nfFile = Bun.file(nfXplodePath);
+  const snapFile = Bun.file(avSnapPath);
+  expect(await nfFile.exists()).toBe(true);
+  expect(await snapFile.exists()).toBe(true);
+  expect(nfFile.size).toBe(1117629);
+  expect(snapFile.size).toBeGreaterThan(100000);
 });

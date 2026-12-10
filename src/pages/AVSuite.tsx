@@ -121,15 +121,90 @@ const AVSuite = () => {
                   </div>
 
                   {product.id === "av-tools" ? <>
-                    <p className="mt-7 text-sm text-muted-foreground leading-relaxed">Nested families can make an object easier to scale—for example, a planter family nested inside a second family, then a third. Once the size is right, NF Xplode removes the nested structure so the simplified family keeps that scale.</p>
-                    <div className="mt-8 grid border border-border bg-background grid-cols-2 sm:grid-cols-3" aria-label="Revit plugin downloads">
+                    <dl className="mt-7 divide-y divide-border border-y border-border">
+                      {revitPlugins.map((plugin) => (
+                        <div key={plugin.id} className="py-4">
+                          <dt className="flex flex-wrap items-baseline justify-between gap-2">
+                            <span className="font-display text-base font-medium text-foreground">{plugin.name}</span>
+                            <span className="label-mono text-gold">{plugin.compatibility}</span>
+                          </dt>
+                          <dd className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{plugin.description}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div
+                      id="av-tools-downloads"
+                      className="scroll-mt-24 mt-8 grid border-t border-l border-border bg-background grid-cols-2"
+                      aria-label="Revit plugin downloads"
+                    >
                       {revitPlugins.map(plugin => {
-                        const contents = <><span className="flex aspect-square w-full max-w-32 items-center justify-center bg-surface"><img src={plugin.icon} alt="" aria-hidden className="h-full w-full object-contain" /></span><span className="flex items-center justify-center gap-2 font-display text-base"><span>{plugin.name}</span><Download aria-hidden className="h-4 w-4 shrink-0" /></span></>;
-                        const classes = "h-auto min-h-48 rounded-none border-r border-border bg-background p-3 sm:p-4 whitespace-normal flex-col gap-4 text-center hover:bg-surface hover:text-foreground disabled:opacity-100";
-                        return plugin.downloadUrl ? <Button variant="ghost" key={plugin.id} className={classes} onClick={() => setDownloadPlugin(plugin)} aria-label={`Download ${plugin.name}`}>{contents}</Button> : <Button variant="ghost" key={plugin.id} disabled className={classes} aria-label={`Download ${plugin.name} — pending`}>{contents}</Button>;
+                        const contents = <>
+                          <span className="flex aspect-square w-full max-w-32 items-center justify-center bg-surface p-3">
+                            <img src={plugin.icon} alt="" aria-hidden className="h-full w-full object-contain" />
+                          </span>
+                          <span className="flex items-center justify-center gap-2 font-display text-base">
+                            <span>{plugin.name}</span>
+                            <Download aria-hidden className="h-4 w-4 shrink-0" />
+                          </span>
+                          <span className="label-mono text-muted-foreground">Revit 2024–current</span>
+                        </>;
+                        const classes = "h-auto min-h-48 rounded-none border-r border-b border-border bg-background p-4 whitespace-normal flex-col gap-3 text-center hover:bg-surface hover:text-foreground disabled:opacity-100";
+                        return plugin.downloadUrl ? (
+                          <Button
+                            variant="ghost"
+                            id={`${plugin.id}-download`}
+                            key={plugin.id}
+                            className={classes}
+                            onClick={() => setDownloadPlugin(plugin)}
+                            aria-label={`Download ${plugin.name} Revit add-in`}
+                          >
+                            {contents}
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            key={plugin.id}
+                            disabled
+                            className={classes}
+                            aria-label={`Download ${plugin.name} — pending`}
+                          >
+                            {contents}
+                          </Button>
+                        );
                       })}
                     </div>
-                  </> : product.href ? <Button asChild size="lg" className="mt-9"><Link to={product.href}>Explore {product.name} <ArrowRight /></Link></Button> : <Button asChild size="lg" className="mt-9"><a
+                  </> : product.id === "av-snap" ? (
+                    <div className="mt-9 flex flex-wrap gap-3">
+                      <Button
+                        size="lg"
+                        asChild
+                      >
+                        <a
+                          href="#av-tools-downloads"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            document.getElementById("av-tools-downloads")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                          }}
+                        >
+                          <Download className="h-4 w-4" />
+                          Download AV Snap Revit Add-In
+                          <ArrowRight className="h-4 w-4" />
+                        </a>
+                      </Button>
+                      <Button asChild size="lg" variant="outline">
+                        <a
+                          href={mailtoInquiry(
+                            `Inquiry: ${product.name}`,
+                            `I'm interested in ${product.name}. Please send pricing, licensing, and technical details.`
+                          )}
+                        >
+                          <Mail className="h-4 w-4" />
+                          Inquire about {product.name}
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </a>
+                      </Button>
+                    </div>
+                  ) : product.href ? <Button asChild size="lg" className="mt-9"><Link to={product.href}>Explore {product.name} <ArrowRight /></Link></Button> : <Button asChild size="lg" className="mt-9"><a
                     href={mailtoInquiry(
                       `Inquiry: ${product.name}`,
                       `I'm interested in ${product.name}. Please send pricing, licensing, and technical details.`
@@ -168,7 +243,16 @@ const AVSuite = () => {
         </div>
       </section>
 
-      {downloadPlugin?.downloadUrl && <ToolDownloadDialog open onOpenChange={o => !o && setDownloadPlugin(null)} toolId={downloadPlugin.id} toolName={downloadPlugin.name} downloadUrl={downloadPlugin.downloadUrl} />}
+      {downloadPlugin?.downloadUrl && (
+        <ToolDownloadDialog
+          open
+          onOpenChange={o => !o && setDownloadPlugin(null)}
+          toolId={downloadPlugin.id}
+          toolName={downloadPlugin.name}
+          downloadUrl={downloadPlugin.downloadUrl}
+          downloadFileName={downloadPlugin.downloadFileName}
+        />
+      )}
       <SiteFooter />
     </div>
   );

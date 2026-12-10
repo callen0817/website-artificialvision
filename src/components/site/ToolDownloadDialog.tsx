@@ -12,9 +12,9 @@ const schema = z.object({
   email: z.string().trim().email("Enter a valid email").max(255),
 });
 
-type Props = { open: boolean; onOpenChange: (o: boolean) => void; toolId: string; toolName: string; downloadUrl: string };
+type Props = { open: boolean; onOpenChange: (o: boolean) => void; toolId: string; toolName: string; downloadUrl: string; downloadFileName?: string };
 
-const ToolDownloadDialog = ({ open, onOpenChange, toolId, toolName, downloadUrl }: Props) => {
+const ToolDownloadDialog = ({ open, onOpenChange, toolId, toolName, downloadUrl, downloadFileName }: Props) => {
   const [form, setForm] = useState({ name: "", company: "", email: "" });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -29,7 +29,7 @@ const ToolDownloadDialog = ({ open, onOpenChange, toolId, toolName, downloadUrl 
     setBusy(false);
     if (err) return setError("Something went wrong. Please try again.");
     const a = document.createElement("a");
-    a.href = downloadUrl; a.download = ""; document.body.appendChild(a); a.click(); a.remove();
+    a.href = downloadUrl; a.download = downloadFileName ?? ""; document.body.appendChild(a); a.click(); a.remove();
     onOpenChange(false);
   };
 
