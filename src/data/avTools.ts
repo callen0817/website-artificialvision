@@ -1,11 +1,13 @@
 import toolsMark from "../assets/av-tools-logo.png";
 import nfXplodeMark from "../assets/av-nf-xplode.png";
 import avSnapMark from "../assets/av-snap-logo.png";
+import avShiftMark from "../assets/av-shift-logo.png";
 import artwork from "../assets/av-tools-hero.jpg";
 import type { SuiteProduct } from "./site";
 
 const nfXplodeDownloadUrl = new URL("../assets/nf-xplode-download.zip", import.meta.url).href;
 const avSnapRevitDownloadUrl = new URL("../assets/av-snap-revit-download.zip", import.meta.url).href;
+const avShiftRevitDownloadUrl = new URL("../assets/av-shift-revit-download.zip", import.meta.url).href;
 
 export interface RevitPlugin {
   id: string;
@@ -40,6 +42,17 @@ export const revitPlugins: RevitPlugin[] = [
     price: 0,
     downloadUrl: avSnapRevitDownloadUrl,
     downloadFileName: "AV-Snap-Revit-2024-Current.zip",
+  },
+  {
+    id: "av-shift-revit",
+    name: "AV Shift",
+    compatibility: "Revit 2024–current · pyRevit extension (Windows)",
+    description:
+      "Coordinate, datum and unit transformation for point clouds, plus the automated Scan-to-BIM engine, launched from the AV Tools ribbon in Revit alongside Learn from Final RVT. Run install_revit.bat to add it to your existing AV Tools tab.",
+    icon: avShiftMark,
+    price: 0,
+    downloadUrl: avShiftRevitDownloadUrl,
+    downloadFileName: "AV-Shift-Revit-2024-Current.zip",
   },
 ];
 

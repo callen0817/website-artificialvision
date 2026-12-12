@@ -134,7 +134,7 @@ const AVSuite = () => {
                     </dl>
                     <div
                       id="av-tools-downloads"
-                      className="scroll-mt-24 mt-8 grid border-t border-l border-border bg-background grid-cols-2"
+                      className="scroll-mt-24 mt-8 grid border-t border-l border-border bg-background grid-cols-2 sm:grid-cols-3"
                       aria-label="Revit plugin downloads"
                     >
                       {revitPlugins.map(plugin => {
@@ -173,7 +173,7 @@ const AVSuite = () => {
                         );
                       })}
                     </div>
-                  </> : product.id === "av-snap" ? (
+                  </> : product.id === "av-snap" || product.id === "av-shift" ? (
                     <div className="mt-9 flex flex-wrap gap-3">
                       <Button
                         size="lg"
@@ -187,7 +187,7 @@ const AVSuite = () => {
                           }}
                         >
                           <Download className="h-4 w-4" />
-                          Download AV Snap Revit Add-In
+                          Download {product.name} Revit Add-In
                           <ArrowRight className="h-4 w-4" />
                         </a>
                       </Button>
