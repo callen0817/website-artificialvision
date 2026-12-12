@@ -2,7 +2,7 @@
 
 Paste this into the AV Synthesis project. It uses the same signed contract as AV Sort (see admin-integration-contract.md), with `X-AV-Product: av-synthesis`.
 
-1. Turn on Lovable Cloud (if not already) and add secrets:
+1. Open the Supabase project and add secrets:
    - `AV_ADMIN_BASE_URL` = `https://iabhbgwyawofzqqooyhh.supabase.co/functions/v1/av-admin-api`
    - `AV_ADMIN_SIGNING_SECRET` = same value saved as `AV_SYNTHESIS_SIGNING_SECRET` in the admin project.
 2. Create one server-side function (never the browser) that signs requests:

@@ -28,7 +28,7 @@ npm ci
 npm run build
 ```
 
-The deployable site is written to `dist`. The build uses only repository-local images, video and downloads; it does not require Lovable's asset host.
+The deployable site is written to `dist`. The build uses only repository-local images, video and downloads; it does not require any third-party asset host.
 
 ## Cloudflare Pages
 

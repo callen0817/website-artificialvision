@@ -2,9 +2,7 @@ import { synthesisAssetUrl } from "@/data/synthesisAsset";
 import { mailtoInquiry } from "@/data/site";
 
 export const synthesisImage = synthesisAssetUrl;
-// Deliberately unset until the production application and billing destination is verified.
-export const synthesisApplicationUrl: string | null = null;
-export const synthesisWorkspaceUrl = "https://lovable.dev/projects/2ffd9259-7321-4a62-8103-ba34a97f1014";
+export const synthesisApplicationUrl = "https://synthesis.artificialviz.com";
 export const demoUrl = mailtoInquiry("AV Synthesis — Demo request", "I'd like a demonstration of AV Synthesis.\n\nName:\nCompany:\nProject interests:\n");
 export const pricingInquiryUrl = mailtoInquiry("AV Synthesis — Processing capacity", "Please send current AV Synthesis pricing, monthly sheet allowances, 500-sheet add-on pricing, and storage/platform policies.");
 

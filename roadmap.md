@@ -21,7 +21,7 @@
 - [x] Match AV Pre-VDC and AV Scan page marks to the homepage Verify / Direct / Clarify image sizing and placement, without cropping.
 - [x] Verify themed AV Scan suite artwork, AV Suite product dropdown and uncropped product images.
 - [x] Integrate AV Scan across homepage, suite, navigation and dedicated page; preserve current/roadmap distinctions.
-- [x] Update Pre-VDC preconstruction wording, remove pricing links, add themed conceptual artwork and verified Lovable workspace access.
+- [x] Update Pre-VDC preconstruction wording, remove pricing links, add themed conceptual artwork and AV Synthesis login link.
 - [x] Verify updated product navigation and media; suite-to-product flow, anchors, inquiry, workspace link and image loading pass.
 - [x] Verify AV Pre-VDC capabilities and available real imagery in read-only application snapshot.
 - [x] Prioritize AV Pre-VDC on homepage and add dedicated product page.

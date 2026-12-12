@@ -2,7 +2,7 @@
 
 Marketing name: the product is now presented as **AV Synthesis**. This review keeps the source application's own name because the inspected project was never modified or renamed.
 
-Verified 2026-10-06 against read-only AV Pre-VDC snapshot, project 2ffd9259-7321-4a62-8103-ba34a97f1014, commit 22df9bf0. No application files changed.
+Verified 2026-10-06 against read-only AV Pre-VDC snapshot, source project, commit 22df9bf0. No application files changed.
 
 ## Confirmed sources
 - Requirements: src/components/requirements-register.tsx; src/lib/information.functions.ts.

@@ -1,13 +1,13 @@
 # Marketing architecture
-- Keep this project a public marketing SPA; the separate product application that supplies AV Synthesis source facts (Lovable project 2ffd9259-7321-4a62-8103-ba34a97f1014, originally named AV Pre-VDC) is read-only source material, never a migration or application implementation target.
+- Keep this project a public marketing SPA; the separate product application that supplies AV Synthesis source facts (originally named AV Pre-VDC) is read-only source material, never a migration or application implementation target.
 - Use current product names on every marketing surface: AV Synthesis (formerly AV Pre-VDC) and AV Showcase (formerly AV Walkthrough); the source application keeps its own project name and is never renamed by this site.
 - Centralize the AV Synthesis production destination in the marketing product configuration and render Start/Sign In only when verified, preventing fake authentication or checkout links.
 - Keep product capabilities grounded in the read-only source audit and record content gaps separately, avoiding unsupported commercial claims.
 - Use shared marketing actions and processing-capacity sections across product surfaces so customer rules and destinations remain consistent.
-- Keep runtime media and downloads as repository-local files with ordinary Vite imports so production builds work on any static host without Lovable asset routes.
+- Keep runtime media and downloads as repository-local files with ordinary Vite imports so production builds work on any static host without third-party asset routes.
 - Use route-specific head metadata and a public sitemap for the marketing pages; resources remain an editorial shell until real content is supplied.
 - Keep AV Scan product facts centralized and current capabilities separate from roadmap; supplied marks are used until authenticated product media is available.
-- Keep the verified AV Synthesis Lovable workspace link separate from the unverified production destination to avoid implying purchase or public access readiness.
+- The AV Synthesis login and application destination is https://synthesis.artificialviz.com, centralized in the marketing product configuration.
 - Keep AV Tools and its plugin catalog in separate marketing data and append it only on AV Suite; download controls stay disabled until a real destination is supplied.
 - Keep AV Hero marketing data separate and append it only on AV Suite with a footer anchor, so adding the game does not change other product surfaces or imply a verified play destination.
 - Keep AV Shutter camera facts and photos in separate marketing data with a dedicated image slider on AV Suite; photo captions describe views rather than implying an unverified variant identification.
