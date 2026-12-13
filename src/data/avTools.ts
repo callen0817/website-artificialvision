@@ -46,9 +46,9 @@ export const revitPlugins: RevitPlugin[] = [
   {
     id: "av-shift-revit",
     name: "AV Shift",
-    compatibility: "Revit 2024–current · pyRevit extension (Windows)",
+    compatibility: "Revit 2024–current · Native C# (no pyRevit)",
     description:
-      "Coordinate, datum and unit transformation for point clouds, plus the automated Scan-to-BIM engine, launched from the AV Tools ribbon in Revit alongside Learn from Final RVT. Run install_revit.bat to add it to your existing AV Tools tab.",
+      "Coordinate, datum and unit transformation for point clouds, plus the automated Scan-to-BIM engine, launched as a native C# add-in from the shared AV Tools ribbon in Revit alongside Learn from Final RVT. Run install_revit_addin.bat to add it to your existing AV Tools tab (no pyRevit required).",
     icon: avShiftMark,
     price: 0,
     downloadUrl: avShiftRevitDownloadUrl,
