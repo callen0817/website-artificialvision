@@ -35,9 +35,9 @@ function LineupCard({ model, index }: { model: ScanarModel; index: number }) {
     >
       <div id={model.id} className="scroll-mt-20 bg-white p-6">
         <img
+          key={image}
           src={image}
           alt={imageAlt}
-          loading="lazy"
           className="h-[320px] w-full object-contain"
         />
       </div>
@@ -124,9 +124,9 @@ function MountCard({ mount }: { mount: ScanarMountSystem }) {
     <div id={mount.id} className="scroll-mt-20 flex flex-col border border-border bg-background">
       <div className="relative bg-white p-4">
         <img
+          key={activeView.src}
           src={activeView.src}
           alt={activeView.alt}
-          loading="lazy"
           className="h-[360px] w-full object-contain"
         />
       </div>
