@@ -16,9 +16,104 @@ import {
   scannerComparisonNotes,
   scannerComparisonRows,
   scannerComparisonSources,
+  type ScanarModel,
   type ScanarMountSystem,
 } from "@/data/scanAR";
 import { cn } from "@/lib/utils";
+
+function LineupCard({ model, index }: { model: ScanarModel; index: number }) {
+  const [variantIndex, setVariantIndex] = React.useState(0);
+  const activeVariant = model.variants?.[variantIndex];
+  const image = activeVariant?.image ?? model.image;
+  const imageAlt = activeVariant?.imageAlt ?? model.imageAlt;
+  const imageCaption = activeVariant?.imageCaption ?? model.imageCaption;
+
+  return (
+    <Reveal
+      delay={(index % 2) * 80}
+      className="scroll-mt-20 flex flex-col border border-border bg-background"
+    >
+      <div id={model.id} className="scroll-mt-20 bg-white p-6">
+        <img
+          src={image}
+          alt={imageAlt}
+          loading="lazy"
+          className="h-[320px] w-full object-contain"
+        />
+      </div>
+      <div className="border-t border-border bg-surface px-6 py-3 flex items-center justify-between gap-3">
+        <span className="label-mono text-muted-foreground">{imageCaption}</span>
+        <span className="label-mono shrink-0 text-gold">{model.badge}</span>
+      </div>
+
+      {model.variants && model.variants.length > 1 && (
+        <div className="flex flex-wrap gap-1.5 border-t border-border bg-background px-6 py-3">
+          {model.variants.map((variant, idx) => (
+            <button
+              key={variant.id}
+              type="button"
+              onClick={() => setVariantIndex(idx)}
+              className={cn(
+                "label-mono border px-3 py-1.5 transition-colors",
+                idx === variantIndex
+                  ? "border-gold bg-surface text-foreground"
+                  : "border-border bg-background text-muted-foreground hover:border-gold/60 hover:text-foreground"
+              )}
+            >
+              {variant.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="flex flex-1 flex-col p-7">
+        <h3 className="font-display text-2xl sm:text-3xl tracking-tight">{model.name}</h3>
+        <p className="mt-2 text-base text-titanium">{model.subtitle}</p>
+        <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{model.description}</p>
+
+        <dl className="mt-6 divide-y divide-border border-y border-border">
+          {model.specs.map((row) => (
+            <div key={row.specification} className="grid gap-1 py-3 sm:grid-cols-[175px_1fr] sm:gap-4 text-xs">
+              <dt className="label-mono text-gold">{row.specification}</dt>
+              <dd className="text-foreground/85 leading-relaxed">{row.details}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p className="mt-4 text-xs text-muted-foreground leading-relaxed">{model.disclaimer}</p>
+
+        {model.referenceLinks && (
+          <div className="mt-3 flex flex-wrap gap-4">
+            {model.referenceLinks.map((ref) => (
+              <a
+                key={ref.url}
+                href={ref.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 label-mono text-muted-foreground hover:text-gold transition-colors"
+              >
+                {ref.label}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-auto pt-7">
+          <Button asChild size="lg" className="w-full justify-between">
+            <a href={mailtoInquiry(model.emailSubject, model.emailIntro)}>
+              <span className="inline-flex items-center gap-2">
+                <Mail className="h-4 w-4" />
+                Inquire about {model.name}
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </Button>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
 
 function MountCard({ mount }: { mount: ScanarMountSystem }) {
   const [viewIndex, setViewIndex] = React.useState(0);
@@ -192,7 +287,7 @@ const ScanAR = () => {
                     className="h-[360px] w-full object-contain p-4"
                   />
                   <figcaption className="border-t border-border bg-surface px-4 py-3 label-mono text-muted-foreground">
-                    AV scanAR · Hardhat Dual RTK
+                    {scanarHero.heroCaption}
                   </figcaption>
                 </figure>
                 <figure className="bg-white">
@@ -226,70 +321,7 @@ const ScanAR = () => {
 
             <div className="mt-14 grid gap-8 lg:grid-cols-2">
               {scanarLineup.map((model, i) => (
-                <Reveal
-                  key={model.id}
-                  delay={(i % 2) * 80}
-                  className="scroll-mt-20 flex flex-col border border-border bg-background"
-                >
-                  <div id={model.id} className="scroll-mt-20 bg-white p-6">
-                    <img
-                      src={model.image}
-                      alt={model.imageAlt}
-                      loading="lazy"
-                      className="h-[320px] w-full object-contain"
-                    />
-                  </div>
-                  <div className="border-t border-border bg-surface px-6 py-3 flex items-center justify-between gap-3">
-                    <span className="label-mono text-muted-foreground">{model.imageCaption}</span>
-                    <span className="label-mono shrink-0 text-gold">{model.badge}</span>
-                  </div>
-
-                  <div className="flex flex-1 flex-col p-7">
-                    <h3 className="font-display text-2xl sm:text-3xl tracking-tight">{model.name}</h3>
-                    <p className="mt-2 text-base text-titanium">{model.subtitle}</p>
-                    <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{model.description}</p>
-
-                    <dl className="mt-6 divide-y divide-border border-y border-border">
-                      {model.specs.map((row) => (
-                        <div key={row.specification} className="grid gap-1 py-3 sm:grid-cols-[175px_1fr] sm:gap-4 text-xs">
-                          <dt className="label-mono text-gold">{row.specification}</dt>
-                          <dd className="text-foreground/85 leading-relaxed">{row.details}</dd>
-                        </div>
-                      ))}
-                    </dl>
-
-                    <p className="mt-4 text-xs text-muted-foreground leading-relaxed">{model.disclaimer}</p>
-
-                    {model.referenceLinks && (
-                      <div className="mt-3 flex flex-wrap gap-4">
-                        {model.referenceLinks.map((ref) => (
-                          <a
-                            key={ref.url}
-                            href={ref.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 label-mono text-muted-foreground hover:text-gold transition-colors"
-                          >
-                            {ref.label}
-                            <ExternalLink className="h-3 w-3" />
-                          </a>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="mt-auto pt-7">
-                      <Button asChild size="lg" className="w-full justify-between">
-                        <a href={mailtoInquiry(model.emailSubject, model.emailIntro)}>
-                          <span className="inline-flex items-center gap-2">
-                            <Mail className="h-4 w-4" />
-                            Inquire about {model.name}
-                          </span>
-                          <ArrowRight className="h-4 w-4" />
-                        </a>
-                      </Button>
-                    </div>
-                  </div>
-                </Reveal>
+                <LineupCard key={model.id} model={model} index={i} />
               ))}
             </div>
           </div>

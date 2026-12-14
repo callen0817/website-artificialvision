@@ -1,6 +1,7 @@
 import scanarMPhoto from "@/assets/scanar-m.jpg";
 import scanarRigPhoto from "@/assets/scanar-rig.jpg";
 import scanarRtkRigPhoto from "@/assets/scanar-rtk-rig.jpg";
+import scanarStereoRtkPhoto from "@/assets/scanar-stereo-rtk.jpg";
 import scanarStereoPhoto from "@/assets/scanar-stereo.jpg";
 import scanHubPhoto from "@/assets/scanhub.jpg";
 import backpackFrontPhoto from "@/assets/scanar-backpack-front.jpg";
@@ -16,6 +17,14 @@ import coaxialStereoPhoto from "@/assets/scanar-coaxial-stereo.jpg";
 import scanarV2Photo from "@/assets/scanar-v2.jpg";
 import type { SpecRow } from "@/data/avSlam";
 
+export interface ScanarModelVariant {
+  id: string;
+  label: string;
+  image: string;
+  imageAlt: string;
+  imageCaption: string;
+}
+
 export interface ScanarModel {
   id: string;
   name: string;
@@ -24,6 +33,7 @@ export interface ScanarModel {
   image: string;
   imageAlt: string;
   imageCaption: string;
+  variants?: ScanarModelVariant[];
   description: string;
   specs: SpecRow[];
   disclaimer: string;
@@ -102,8 +112,9 @@ export const scanarHero = {
   headline: "Modular scanning hardware and mounts built for AV SLAM.",
   description:
     "From bring-your-own iPhone/iPad capture with AV scanAR M to modular stereo, Dual RTK, hardhat, backpack, and aerial mounts powered by AV scanHUB MPU — every configuration runs on Artificial Vision's proprietary AV SLAM and AV Scan stack.",
-  heroImage: hardhatRtkPhoto,
-  heroAlt: "AV scanAR Dual RTK sensor unit mounted on a carbon-fiber Artificial Vision hardhat",
+  heroImage: scanarRigPhoto,
+  heroAlt: "AV scanAR sensor rig with RoboSense Airy hemispherical LiDAR dome and multi-camera array",
+  heroCaption: "AV scanAR · LiDAR + Multi-Camera",
   secondaryImage: scanarStereoPhoto,
   secondaryAlt: "AV scanAR Stereo sensor module with RoboSense Airy LiDAR dome and Orbbec Gemini 336L global-shutter stereo camera",
   emailSubject: "Inquiry: AV scanAR Hardware Lineup",
@@ -204,6 +215,22 @@ export const scanarLineup: ScanarModel[] = [
     image: scanarRtkRigPhoto,
     imageAlt: "AV scanAR Dual RTK sensor rig with RoboSense Airy LiDAR dome, multi-camera array, and twin GNSS RTK antennas",
     imageCaption: "AV scanAR Dual RTK · LiDAR dome, multi-camera array, and twin RTK antennas",
+    variants: [
+      {
+        id: "scanar-rtk",
+        label: "AV scanAR Dual RTK",
+        image: scanarRtkRigPhoto,
+        imageAlt: "AV scanAR Dual RTK sensor rig with RoboSense Airy LiDAR dome, multi-camera array, and twin GNSS RTK antennas",
+        imageCaption: "AV scanAR Dual RTK · LiDAR dome, multi-camera array, and twin RTK antennas",
+      },
+      {
+        id: "scanar-stereo-rtk",
+        label: "AV scanAR Stereo Dual RTK",
+        image: scanarStereoRtkPhoto,
+        imageAlt: "AV scanAR Stereo Dual RTK sensor rig with RoboSense Airy LiDAR dome, Orbbec Gemini 336L stereo camera, and twin GNSS RTK antennas",
+        imageCaption: "AV scanAR Stereo Dual RTK · LiDAR dome, stereo camera, and twin RTK antennas",
+      },
+    ],
     description:
       "Adds dual RTK receivers and antennas to AV scanAR or AV scanAR Stereo for outdoor georeferencing and heading capability, with local AV SLAM fallback in GNSS-denied indoor or obstructed environments.",
     specs: [
