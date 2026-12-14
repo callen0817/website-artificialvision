@@ -1,11 +1,13 @@
 import scanarMPhoto from "@/assets/scanar-m.jpg";
+import scanarRigPhoto from "@/assets/scanar-rig.jpg";
+import scanarRtkRigPhoto from "@/assets/scanar-rtk-rig.jpg";
 import scanarStereoPhoto from "@/assets/scanar-stereo.jpg";
 import scanHubPhoto from "@/assets/scanhub.jpg";
 import backpackFrontPhoto from "@/assets/scanar-backpack-front.jpg";
 import backpackRearPhoto from "@/assets/scanar-backpack-rear.jpg";
 import backpackRtkPhoto from "@/assets/scanar-backpack-rtk.jpg";
 import backpackStereoPhoto from "@/assets/scanar-backpack-stereo.jpg";
-import hardhatRtkPhoto from "@/assets/scanar-hardhat-rtk.png";
+import hardhatRtkPhoto from "@/assets/scanar-hardhat-rtk.jpg";
 import hardhatStereoPhoto from "@/assets/scanar-hardhat-stereo.jpg";
 import droneRtkPhoto from "@/assets/scanar-drone-rtk.jpg";
 import droneStereoPhoto from "@/assets/scanar-drone-stereo.jpg";
@@ -143,9 +145,9 @@ export const scanarLineup: ScanarModel[] = [
     name: "AV scanAR",
     subtitle: "Modular mobile LiDAR with optional monocular imagery and mobile or dedicated edge processing.",
     badge: "Modular Mobile LiDAR",
-    image: hardhatRtkPhoto,
-    imageAlt: "AV scanAR mounted on a carbon-fiber hardhat",
-    imageCaption: "AV scanAR shown in hardhat configuration with Dual RTK option",
+    image: scanarRigPhoto,
+    imageAlt: "AV scanAR sensor rig with RoboSense Airy hemispherical LiDAR dome and multi-camera array",
+    imageCaption: "AV scanAR · Modular LiDAR dome and multi-camera sensor rig",
     description:
       "Modular RoboSense Airy LiDAR capture paired with optional monocular imaging and your choice of compatible mobile host or AV scanHUB MPU / Linux edge compute across handheld, backpack, hardhat, tripod, and UAV mounts.",
     specs: [
@@ -199,9 +201,9 @@ export const scanarLineup: ScanarModel[] = [
     name: "AV scanAR Dual RTK",
     subtitle: "AV scanAR and AV scanAR Stereo variants with dual RTK positioning upgrade.",
     badge: "Dual RTK Positioning Upgrade",
-    image: backpackRtkPhoto,
-    imageAlt: "AV scanAR Dual RTK sensor bar with twin GNSS antennas mounted on the AV scanning backpack",
-    imageCaption: "AV scanAR Dual RTK shown mounted on the AV scanning backpack",
+    image: scanarRtkRigPhoto,
+    imageAlt: "AV scanAR Dual RTK sensor rig with RoboSense Airy LiDAR dome, multi-camera array, and twin GNSS RTK antennas",
+    imageCaption: "AV scanAR Dual RTK · LiDAR dome, multi-camera array, and twin RTK antennas",
     description:
       "Adds dual RTK receivers and antennas to AV scanAR or AV scanAR Stereo for outdoor georeferencing and heading capability, with local AV SLAM fallback in GNSS-denied indoor or obstructed environments.",
     specs: [
@@ -312,8 +314,8 @@ export const scanarMounts: ScanarMountSystem[] = [
         id: "drone-scanar",
         label: "With scanAR",
         src: droneRtkPhoto,
-        alt: "Caged multirotor drone carrying AV scanAR Dual RTK payload and top Scan AR module",
-        caption: "Aerial Configuration · Caged multirotor with AV scanAR Dual RTK",
+        alt: "Caged multirotor drone carrying underslung AV scanAR LiDAR and multi-camera payload with top Scan AR module",
+        caption: "Aerial Configuration · Caged multirotor with AV scanAR",
         emailSubject: "Inquiry: AV scanAR Drone Kit",
         ctaLabel: "Inquire about scanAR Drone Kit",
       },
