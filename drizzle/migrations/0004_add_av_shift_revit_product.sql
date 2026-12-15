@@ -1,0 +1,1 @@
+﻿insert into public.products (id, name, category, classification, development_status, release_status, pricing_model, download_available) values ('av-shift-revit', 'AV Shift (Revit Add-In)', 'AV Tools', 'software', 'Active', 'Released', 'Free', true) on conflict (id) do update set download_available = true;

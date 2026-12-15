@@ -25,9 +25,15 @@ const ToolDownloadDialog = ({ open, onOpenChange, toolId, toolName, downloadUrl,
     if (!parsed.success) return setError(parsed.error.issues[0].message);
     setBusy(true); setError(null);
     const { name, company, email } = parsed.data as { name: string; company: string; email: string };
-    const { error: err } = await supabase.from("tool_customers").insert({ name, company, email, tool_id: toolId });
+    try {
+      const { error: err } = await supabase.from("tool_customers").insert({ name, company, email, tool_id: toolId });
+      if (err) {
+        console.warn("Download registration failed, proceeding with download:", err.message);
+      }
+    } catch (err) {
+      console.warn("Download registration error, proceeding with download:", err);
+    }
     setBusy(false);
-    if (err) return setError("Something went wrong. Please try again.");
     const a = document.createElement("a");
     a.href = downloadUrl; a.download = downloadFileName ?? ""; document.body.appendChild(a); a.click(); a.remove();
     onOpenChange(false);
