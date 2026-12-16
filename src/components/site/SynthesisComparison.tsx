@@ -60,6 +60,7 @@ function FeatureTable() {
       </div>
       <div className="mb-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
         <span><b className="text-emerald-800">✓</b> Supported</span>
+        <span><b className="text-emerald-800">✓</b> Internal beta · approval required</span>
         <span><b>×</b> Unavailable in this workflow</span>
         <span><b>—</b> Unverified</span>
       </div>
@@ -97,9 +98,22 @@ function FeatureTable() {
           ))}
         </table>
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Point-cloud review in Synthesis is limited to an internal beta. For confidential work, confirm that your
-        agreement allows storage and AI processing. Code findings need professional review.
+      <div className="mt-5 grid gap-5 text-sm leading-relaxed sm:grid-cols-2">
+        <div>
+          <h4 className="font-semibold">Following an RFI</h4>
+          <p className="mt-1 text-muted-foreground">Both Synthesis and Procore let teams create RFIs, assign them and follow up on due dates.
+            Synthesis combines related findings into one question and tracks the external RFI number.
+            Procore also records formal responses in its register.</p>
+        </div>
+        <div>
+          <h4 className="font-semibold">Checking field conditions</h4>
+          <p className="mt-1 text-muted-foreground">Procore displays scans alongside the federated model.
+            In the Synthesis internal beta, reviewers check measurements against the design,
+            flag discrepancies and compare installed work with schedule targets. A reviewer verifies scan coverage and registration.</p>
+        </div>
+      </div>
+      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+        Check your confidentiality terms before uploading project information. Code findings need professional review.
       </p>
       <Sources />
     </div>
