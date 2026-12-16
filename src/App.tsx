@@ -13,7 +13,8 @@ import NotFound from "./pages/NotFound";
 import Synthesis from "./pages/Synthesis";
 import AVScan from "./pages/AVScan";
 import Insights from "./pages/Insights";
-import Admin from "./pages/Admin";
+import HistoryAdmin from "./pages/Admin";
+import PlatformAdmin from "./pages/PlatformAdmin";
 import ComingSoonProduct from "./pages/ComingSoonProduct";
 import { avSortProduct, avShiftProduct } from "./data/avSortShift";
 import PageMetadata from "./components/site/PageMetadata";
@@ -58,7 +59,8 @@ export const AppContent = () => {
         <Route path="/av-pre-vdc" element={<Navigate to="/av-synthesis" replace />} />
         <Route path="/av-sort" element={<ComingSoonProduct product={avSortProduct} />} />
         <Route path="/av-shift" element={<ComingSoonProduct product={avShiftProduct} />} />
-        <Route path="/admin" element={<Admin />} />
+        <Route path="/admin" element={<PlatformAdmin />} />
+        <Route path="/admin/history" element={<HistoryAdmin />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
