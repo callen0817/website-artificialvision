@@ -47,10 +47,25 @@ describe("documented feature coverage", () => {
     assert.equal(marks.yes.symbol, "✓");
     assert.equal(marks.no.symbol, "×");
   });
+  test("both tools support RFI creation, assignment and follow-up", () => {
+    for (const label of ["Create an RFI draft", "Assign RFIs and follow up", "Track RFI due dates"]) {
+      const row = rows.find(r => r.label === label);
+      assert.deepEqual([row.status.av, row.status.procore], ["yes", "yes"]);
+    }
+  });
+  test("measured beta checks stay qualified and separate from visual overlays", () => {
+    for (const label of ["Check installations against PDF requirements", "Flag deviations as trackable issues", "Check installed work against schedule targets"]) {
+      const row = rows.find(r => r.label === label);
+      assert.deepEqual([row.status.av, row.status.procore], ["beta", "unknown"]);
+    }
+  });
   test("restricted workflows are qualified at the point of comparison", () => {
     assert.equal(rows.find(r => r.label === "Work with point clouds").status.av, "beta");
     assert.equal(rows.find(r => r.label === "Compare scan and model").status.av, "beta");
-    assert.equal(rows.find(r => r.label === "Issue RFIs and collect responses").status.av, "no");
+    assert.equal(marks.beta.symbol, "✓");
+    assert.equal(marks.beta.label, "Internal beta");
+    assert.equal(rows.find(r => r.label === "Compare scan and model").status.procore, "visual");
+    assert.equal(rows.find(r => r.label === "Read E57 without conversion").status.av, "no");
     assert.equal(rows.find(r => r.label === "Screen confidential work before upload").status.av, "conditional");
     assert.equal(rows.find(r => r.label === "AI drawing analysis").status.bluebeam, "preview");
   });

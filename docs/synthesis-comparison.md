@@ -7,8 +7,8 @@ Reviewed December 16, 2026. The public page uses the links and plan notes in `sr
 The Synthesis source review through commit `5cc9136` supplements the earlier workflow audit in `pre-vdc-source-review.md`.
 
 - The revision runner matches fingerprints, skips unchanged sheets and records superseded versions.
-- The IFC comparison module checks PDF schedules, tags and quantities within known coverage. The commercial release checkpoint and reality beta qualification limit scan workflows to internal permissions. Direct E57 analysis requires prior conversion.
-- The RFI consolidator groups findings that one decision could resolve. The register prepares drafts and tracks external references. Formal issuance happens in the team’s RFI system.
+- The IFC comparison module checks PDF schedules, tags and quantities within known coverage. The commercial release checkpoint and reality beta qualification limit scan workflows to internal permissions. E57 sources need conversion. A check qualified as internal beta covers reviewed measurement workflows only. The visual review label covers documented scan overlays. Leave vendor measurement and schedule checks unverified unless supported by evidence.
+- The RFI consolidator groups findings that one decision could resolve. The register supports assignments, deadlines, overdue follow-up, draft preparation and external references. The shared manual workflow earns a check for both products. Formal issuance happens in the team’s RFI system.
 - Project eligibility checks government, confidentiality, cloud and AI restrictions. Access controls alone do not establish suitability for restricted projects.
 - Pricing follows the existing processing policy. Rates and allowances remain unpublished here.
 
