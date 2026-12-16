@@ -4,15 +4,15 @@ import { mailtoInquiry } from "@/data/site";
 export const synthesisImage = synthesisAssetUrl;
 export const synthesisApplicationUrl = "https://synthesis.artificialviz.com";
 export const demoUrl = mailtoInquiry("AV Synthesis — Demo request", "I'd like a demonstration of AV Synthesis.\n\nName:\nCompany:\nProject interests:\n");
-export const pricingInquiryUrl = mailtoInquiry("AV Synthesis — Processing capacity", "Please send current AV Synthesis pricing, monthly sheet allowances, 500-sheet add-on pricing, and storage/platform policies.");
+export const pricingInquiryUrl = mailtoInquiry("AV Synthesis — Processing capacity", "Please send current AV Synthesis pricing, prepaid credits, and storage policies.");
 
 export const processingPolicy = {
   users: "unlimited",
   collaborators: "unlimited",
   projects: "unlimited-subject-to-platform-and-storage-policies",
-  addOnSheets: 500,
+  packs: [30, 300, 1500],
   monthlyAllowance: null,
-  addOnPrice: null,
+  creditCents: 75,
 } as const;
 
 export function consumesProcessingCapacity(activity: "initial-analysis" | "new-sheet" | "revision-check" | "reanalysis" | "report" | "evidence-review" | "filter" | "raci-review", performsAiProcessing: boolean): boolean {
