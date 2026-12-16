@@ -16,6 +16,10 @@ type Dashboard={
     payments?:{name:string;created_at:string;status:string;expected_amount_minor:number;units_granted:number;units_reversed:number}[];
     usage?:{model:string;task:string;calls:number;priced:number;cost:number}[]};
 };
+type Review =
+  | {action:"checkout"; enable:boolean}
+  | {action:"credit"; org:string; units:number; note:string; key:string};
+
 type Stage="loading"|"login"|"enroll"|"verify"|"claim"|"denied"|"dashboard";
 
 function Grid({labels,rows}:{labels:string[];rows:ReactNode[][]}){
@@ -50,6 +54,7 @@ export default function PlatformAdmin(){
   const [password,setPassword]=useState("");
   const [code,setCode]=useState("");
   const [reason,setReason]=useState("");
+  const [review,setReview]=useState<Review>();
   const [request,setRequest]=useState(()=>crypto.randomUUID());
   const syn=dash?.synthesis;
   const chosen=syn?.companies?.find(c=>c.id===company);
@@ -58,8 +63,9 @@ export default function PlatformAdmin(){
     try {await action();} catch(e){setMessage(e instanceof Error ? e.message : "Request failed. Refresh before trying again.");}
     finally{setBusy(false);}
   }
-  function clear(){setWho("");setStage("login");setDash(undefined);setQr("");setFactor("");setCode("");setPassword("");setReason("");setCompany("");}
+  function clear(){setReview(undefined);setWho("");setStage("login");setDash(undefined);setQr("");setFactor("");setCode("");setPassword("");setReason("");setCompany("");}
   async function refresh(client:SupabaseClient){
+    setReview(undefined);
     const u=await client.auth.getUser();
     if(!u.data.user){clear();return;}
     const account=u.data.user.email??"";
@@ -88,11 +94,12 @@ export default function PlatformAdmin(){
       const client=await (clientPromise??=connect());
       if(active){setDb(client);await refresh(client);}
     });
-    const idle=()=>{if(document.hidden){setDash(undefined);setStage("loading");setQr("");setCode("");}else if(active&&clientPromise)void run(async()=>refresh(await clientPromise!));};
+    const idle=()=>{if(document.hidden){setReview(undefined);setDash(undefined);setStage("loading");setQr("");setCode("");}else if(active&&clientPromise)void run(async()=>refresh(await clientPromise!));};
     document.addEventListener("visibilitychange",idle);
     return ()=>{active=false;document.removeEventListener("visibilitychange",idle);};
   },[]);
   async function mutate(fn:string,args:Record<string,unknown>,success:string){
+    setReview(undefined);
     const result=await db!.rpc(fn,args);
     if(result.error?.code==="42501")await refresh(db!);
     check(result.error);
@@ -161,31 +168,64 @@ export default function PlatformAdmin(){
         </section>}
         {syn&&<>
           <section className={panel}>
-            <div className="flex flex-wrap justify-between items-center gap-3"><h2 className={title}>AV Synthesis</h2><span className="text-xs rounded-md border px-3 py-2">{syn.live?"Live billing flag enabled":"Live checkout disabled"}</span></div>
+            <div className="flex flex-wrap justify-between items-center gap-3"><h2 className={title}>AV Synthesis</h2><span className="text-xs rounded-md border px-3 py-2">{syn.live?"Live checkout enabled":"Live checkout disabled"}</span></div>
             <p className="text-sm">Prepaid credits · $0.75 each · 30 for $22.50, 300 for $225, 1,500 for $1,125. {syn.approved===3?"Catalog approved.":"Catalog pending approval."}</p>
             {dash.founder&&syn.approved===0&&<button className={secondary} onClick={()=>void run(()=>mutate("av_approve_catalog",{},"Prices approved. Checkout has a separate activation switch."))}>Approve these three prices</button>}
             {dash.founder&&<div className="text-sm flex items-center flex-wrap gap-3">
               <span>{syn.tested?"Sandbox payment received.":"Waiting for a verified 30-credit sandbox payment."}</span>
-              <button className={secondary} disabled={!syn.live&&(!syn.tested||syn.approved!==3)} onClick={()=>{
-                if(window.confirm(syn.live?"Pause checkout? Stripe will need to retry unsettled events.":"Enable real charges? Check live Stripe secrets, webhook and terms first."))void run(()=>mutate("av_set_checkout",{_enabled:!syn.live},"Billing setting saved."));
-              }}>{syn.live?"Pause checkout":"Enable live checkout"}</button>
+              {review?.action!=="checkout" && <button type="button" className={secondary}
+                disabled={!syn.live && (!syn.tested || syn.approved!==3)}
+                onClick={()=>setReview({action:"checkout",enable:!syn.live})}>
+                {syn.live?"Pause checkout":"Enable live checkout"}
+              </button>}
             </div>}
+            {dash.founder && review?.action==="checkout" && review.enable!==syn.live &&
+              <section aria-label="Review checkout change" className="space-y-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm"
+                onKeyDown={e=>{if(e.key==="Escape")setReview(undefined);}}>
+                <h3 className="font-semibold">{review.enable?"Open paid checkout?":"Pause paid checkout?"}</h3>
+                <p>{review.enable
+                  ?"Organization owners and admins will be able to buy prepaid credits through Stripe. No payment is collected when you activate checkout. Verify the live credentials, webhook and customer terms before launch."
+                  :"New purchases will stop. Stripe may need to retry pending payment notifications. Existing project credits stay available."}</p>
+                <div className="flex flex-wrap gap-2">
+                  <button className={secondary} type="button" onClick={()=>setReview(undefined)}>Cancel</button>
+                  <button className={primary} type="button" disabled={busy || (review.enable && (!syn.tested || syn.approved!==3))}
+                    onClick={()=>void run(()=>mutate("av_set_checkout",{_enabled:review.enable},
+                      review.enable?"Live checkout enabled.":"Live checkout paused."))}>
+                    {review.enable?"Confirm live checkout":"Confirm pause"}
+                  </button>
+                </div>
+              </section>}
             {syn.stale>0&&<p className="rounded-md bg-amber-50 p-3 text-sm">{syn.stale} credits have been on hold for over an hour. Reconcile them against completed work before releasing them.</p>}
             <Grid labels={["Organization","Entitlement","People","Projects","Storage","Used","Held","Allocated left","Unallocated","Rate"]} rows={syn.companies?.map(c=>[c.name,c.status,c.members,c.projects,(c.storage/1e6).toFixed(2)+" MB",c.used,c.held,c.allocated,c.status==="active"?c.allowance-c.used-c.held-c.allocated:"—",c.at_cost?"At cost":"Standard"])??[]}/>
             <h3 className="font-medium pt-4">Manage company billing</h3>
             <p className="text-sm text-neutral-600">At cost uses provider token rates for successful requests, capped at the standard charge per step. Unused fractions stay with the organization. The rate applies to future work in all its projects.</p>
-            <select className={field+" max-w-full"} value={company} aria-label="Organization" onChange={e=>{setCompany(e.target.value);setRequest(crypto.randomUUID());setReason("");}}>
+            <select className={field+" max-w-full"} value={company} aria-label="Organization" onChange={e=>{setReview(undefined);setCompany(e.target.value);setRequest(crypto.randomUUID());setReason("");}}>
               <option value="">Choose organization</option>{syn.companies?.map(c=><option key={c.id} value={c.id}>{c.name} · {c.id.slice(0,8)}</option>)}
             </select>
             {chosen&&<div key={chosen.id} className="space-y-3">
               <p className="text-sm">{chosen.name} · {chosen.at_cost?"At cost":"Standard"} · Remaining cost credit ${chosen.carry.toFixed(6)}</p>
-              <input className={field+" w-full"} placeholder="Reason for change" aria-label="Billing change reason" value={reason} onChange={e=>setReason(e.target.value)} maxLength={240}/>
+              <input className={field+" w-full"} placeholder="Reason for change" aria-label="Billing change reason" value={reason} onChange={e=>{setReview(undefined);setReason(e.target.value);}} maxLength={240}/>
               <button className={secondary} disabled={reason.trim().length<5} onClick={()=>void run(()=>mutate("av_set_company_rate",{_org:chosen.id,_at_cost:!chosen.at_cost,_reason:reason},"Company rate saved."))}>{chosen.at_cost?"Restore standard rate":"Switch to provider cost"}</button>
-              {dash.founder&&<form className="flex flex-wrap gap-2" onSubmit={e=>{e.preventDefault();const units=Number(new FormData(e.currentTarget).get("units"));
-                if(window.confirm("Grant "+units+" complimentary credits to "+chosen.name+"?"))void run(()=>mutate("operator_adjust_entitlement",{_org:chosen.id,_kind:"credit",_units:units,_reason:reason,_key:request},"Credit grant recorded."));}}>
-                <input type="number" className={field} min={1} max={100000} step={1} name="units" placeholder="Complimentary credits" aria-label="Complimentary credits" required/>
-                <button disabled={reason.trim().length<5} className={primary}>Grant credits</button>
-              </form>}
+              {dash.founder && (review?.action==="credit" && review.org===chosen.id && review.note===reason && review.key===request
+                ? <section aria-label="Review credit grant" className="space-y-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm"
+                    onKeyDown={e=>{if(e.key==="Escape")setReview(undefined);}}>
+                    <h3 className="font-semibold">Grant {review.units.toLocaleString("en-US")} complimentary credits to {chosen.name}?</h3>
+                    <p>{review.note}</p>
+                    <div className="flex flex-wrap gap-2">
+                      <button className={secondary} type="button" onClick={()=>setReview(undefined)}>Cancel</button>
+                      <button className={primary} type="button" disabled={busy} onClick={()=>void run(()=>mutate("operator_adjust_entitlement",
+                        {_org:review.org,_kind:"credit",_units:review.units,_reason:review.note,_key:review.key},"Credit grant recorded."))}>Confirm credit grant</button>
+                    </div>
+                  </section>
+                : <form className="flex flex-wrap gap-2" onSubmit={e=>{
+                    e.preventDefault();
+                    const units=Number(new FormData(e.currentTarget).get("units"));
+                    if(reason.trim().length>=5 && Number.isInteger(units) && units>=1 && units<=100000)
+                      setReview({action:"credit",org:chosen.id,units,note:reason,key:request});
+                  }}>
+                    <input type="number" className={field} min={1} max={100000} step={1} name="units" placeholder="Complimentary credits" aria-label="Complimentary credits" required/>
+                    <button disabled={reason.trim().length<5} className={primary}>Review credit grant</button>
+                  </form>)}
             </div>}
           </section>
           <section className={panel}><h2 className={title}>Payments</h2><p className="text-sm">Latest 100 live orders. Pending orders have no payment confirmation.</p>
