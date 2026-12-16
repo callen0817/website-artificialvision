@@ -9,6 +9,8 @@
   accent-color: #b49352;
 }
 .av-matrix {
+  /* Keep absolutely positioned screen-reader text inside this scroll area. */
+  position: relative;
   --feature-width: clamp(8rem, 35vw, 19rem);
   max-height: 70vh;
   overflow: auto;
