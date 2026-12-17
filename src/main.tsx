@@ -6,7 +6,7 @@ const rootEl = document.getElementById("root")!;
 const prerenderedRoute = rootEl.getAttribute("data-prerender-route");
 const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 
-if (currentPath === "/admin") {
+if (currentPath === "/admin" || currentPath === "/admin/history") {
   void import("./pages/PlatformAdmin").then(({default: Admin}) => createRoot(rootEl).render(<Admin />));
 } else void import("./App.tsx").then(({default: App}) => {
 if (prerenderedRoute && prerenderedRoute === currentPath && rootEl.hasChildNodes()) {
