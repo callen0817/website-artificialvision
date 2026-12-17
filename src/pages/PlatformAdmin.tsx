@@ -93,7 +93,10 @@ export default function PlatformAdmin(){
   const [tab, setTab] = useState("overview");
   const [connection, setConnection] = useState<"platform" | "reports" | null>(null);
   const [signingOut, setSigningOut] = useState(false);
-  const reports = useReporting(who, !signingOut && (stage === "login" || stage === "unavailable" || stage === "dashboard"));
+  // The founder and the registry administrator can use different accounts.
+  // Both services still verify their own role and MFA before any data is shown.
+  const reportAccount = dash?.founder ? "" : who;
+  const reports = useReporting(reportAccount, !signingOut && (stage === "login" || stage === "unavailable" || stage === "dashboard"));
   const ready = reports.access.state === "ready";
   const workspace = !!dash || ready;
   const showReports = !!dash?.founder || ready || !dash;
@@ -228,18 +231,24 @@ export default function PlatformAdmin(){
       {stage==="denied"&&<p>This account has no assigned access. Ask the founder to add your verified email, then refresh.</p>}
     {stage==="unavailable" && <p>Product management is unavailable. Reload to reconnect.</p>}
   </>;
-  const reportsLogin = <section className={panel}><ReportAccess account={who} reports={reports} /></section>;
-  const identity = who || (stage !== "loading" && reports.session?.user.email);
+  const reportsLogin = <section className={panel}><ReportAccess account={reportAccount} reports={reports} /></section>;
+  const reportingEmail = reports.session?.user.email;
+  const identity = who || (stage !== "loading" && reportingEmail);
+  const separateAccounts = !!who && !!reportingEmail && reportingEmail.toLowerCase() !== who.toLowerCase();
   const reportingLogin = connection === "reports" || stage === "unavailable" || (!connection && reports.access.state === "verify");
   return <main className="min-h-screen bg-neutral-50 text-neutral-950">
     <header className="border-b bg-white"><div className="max-w-7xl mx-auto px-5 py-5 flex justify-between items-center gap-4 flex-wrap">
       <a href="/" className="font-display font-semibold tracking-tight text-xl">Artificial Vision <span className="text-gold mx-2">/</span> Admin</a>
-      {identity && <div className="flex items-center gap-3 text-xs flex-wrap">{identity}
+      {identity && <div className="flex items-center gap-3 text-xs flex-wrap">
+        {separateAccounts && dash?.founder ? <div className="grid gap-1">
+          <span><span className="text-neutral-500">Management · </span>{who}</span>
+          <span><span className="text-neutral-500">Reports · </span>{reportingEmail}</span>
+        </div> : identity}
         <button className={secondary} disabled={busy} onClick={() => void run(async () => {
           reports.refresh();
           if (db) await refresh(db);
         })}>Refresh</button>
-        <button className={secondary} disabled={busy} onClick={() => void run(signOut)}>{reports.access.state === "mismatch" ? "Sign out of both accounts" : "Sign out"}</button>
+        <button className={secondary} disabled={busy} onClick={() => void run(signOut)}>{separateAccounts ? "Sign out of both accounts" : "Sign out"}</button>
       </div>}
     </div></header>
     <div className={(workspace?"max-w-7xl":"max-w-lg")+" mx-auto px-4 sm:px-5 py-8 space-y-6"}>
@@ -248,10 +257,13 @@ export default function PlatformAdmin(){
           <p className="label-mono text-neutral-600">{dash ? dash.founder ? "Founder" : "Product management" : ready ? "Reporting" : "Private workspace"}</p>
           <h1 className="font-display text-4xl mt-2">{workspace ? "Dashboard" : "Administration"}</h1>
         </div>
-        {ready && !dash && stage === "login" && <button type="button" className={secondary}
+        {ready && !dash && stage === "login" && <div className="flex flex-wrap items-center gap-3">
+          <p className="text-sm text-neutral-600">Sign in for billing, credits, staff access and activity.</p>
+          <button type="button" className={secondary}
           onClick={() => setConnection(connection === "platform" ? null : "platform")}>
           {connection === "platform" ? "Close sign-in" : "Connect product management"}
-        </button>}
+          </button>
+        </div>}
       </div>
       {message&&<div className="sticky top-2 z-10 p-4 bg-amber-50 border border-amber-300 rounded-lg text-sm" role="status">{message}</div>}
       <fieldset className="space-y-6 min-w-0 disabled:opacity-75" disabled={busy}>
@@ -364,7 +376,7 @@ export default function PlatformAdmin(){
                 <Grid labels={["Organization","Created","Status","Order value","Granted","Reversed"]} rows={syn.payments?.map(o=>[o.name,new Date(o.created_at).toLocaleString(),o.status,money(o.expected_amount_minor/100),o.units_granted,o.units_reversed])??[]}/>
               </section>
               }
-            <section className={panel}><h2 className={title}>Manual financial entries</h2><p className="text-sm">Platform entries are separate from the reporting ledger and do not change credit balances.</p>
+            <section className={panel}><h2 className={title}>Manual financial entries</h2><p className="text-sm">Entries by {who} are separate from the reporting ledger and do not change credit balances.</p>
               <form className="flex flex-wrap gap-2" onSubmit={e=>{e.preventDefault();const form=e.currentTarget;const f=new FormData(form);
                 void run(async()=>{await mutate("av_add_entry",{_id:request,_product:f.get("product"),_kind:f.get("type"),_amount:Math.round(Number(f.get("amount"))*100),_reason:f.get("note")},"Entry recorded.");form.reset();});}}>
                 <select className={field} name="product" aria-label="Product">{staffOptions}</select>
