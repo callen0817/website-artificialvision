@@ -83,22 +83,23 @@ export const suiteProducts: SuiteProduct[] = [
   },
   {
     id: "av-snap",
-    status: "Desktop studio in development · Free Revit 2024–current add-in available",
+    status: "Free download · Windows x64 installer (.exe) + Revit 2024–current add-in",
     name: "AV Snap",
     stage: "02 — Align",
     tagline: "Automated spatial alignment",
     logo: avSnapLogo,
     image: avSnapHero,
     description:
-      "AV Snap aligns point clouds and models to themselves and to each other — cloud to cloud, model to model, cloud to model, and the reverse. Data is often captured without survey control, and AV Snap makes accurate registration possible regardless. Alongside the standalone AV Snap desktop studio, a free native Revit 2024–current add-in is available today under AV Tools for two-way Model ↔ Point Cloud alignment inside any Revit project.",
+      "AV Snap aligns point clouds and models to themselves and to each other — cloud to cloud, model to model, cloud to model, and the reverse. Data is often captured without survey control, and AV Snap makes accurate registration possible regardless. Download the free AV Snap Windows desktop installer (.exe) directly below, or grab the free native Revit 2024–current add-in under AV Tools for two-way Model ↔ Point Cloud alignment inside any Revit project.",
     features: [
       "Point cloud ↔ point cloud registration",
       "Point cloud ↔ model registration",
       "Model ↔ model registration",
+      "Free Windows x64 desktop installer (.exe) available now",
       "Free native Revit 2024–current add-in under AV Tools (Model to Cloud & Cloud to Model)",
       "No survey control required — removes manual alignment time and human error",
     ],
-    outputs: ["Registered datasets", "Transform matrices", "Revit 2024–current add-in"],
+    outputs: ["Windows x64 installer (.exe)", "Registered datasets", "Transform matrices", "Revit 2024–current add-in"],
   },
   {
     id: "av-segment",

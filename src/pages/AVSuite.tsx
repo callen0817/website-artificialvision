@@ -6,7 +6,8 @@ import SiteFooter from "@/components/site/SiteFooter";
 import Reveal from "@/components/site/Reveal";
 import { suiteProducts, mailtoInquiry } from "@/data/site";
 import { Button } from "@/components/ui/button";
-import { avToolsProduct, revitPlugins, type RevitPlugin } from "@/data/avTools";
+import { avToolsProduct, revitPlugins } from "@/data/avTools";
+import { avSnapWindowsInstaller } from "@/data/avSnapDesktop";
 import { avSortProduct, avShiftProduct } from "@/data/avSortShift";
 import ToolDownloadDialog from "@/components/site/ToolDownloadDialog";
 import { avHeroProduct } from "@/data/avHero";
@@ -16,8 +17,15 @@ import ShutterImageSlider from "@/components/site/ShutterImageSlider";
 
 const products = [...suiteProducts, avSortProduct, avShiftProduct, avToolsProduct, avHeroProduct, avShutterProduct];
 
+type DownloadableTool = {
+  id: string;
+  name: string;
+  downloadUrl: string | null;
+  downloadFileName?: string;
+};
+
 const AVSuite = () => {
-  const [downloadPlugin, setDownloadPlugin] = React.useState<RevitPlugin | null>(null);
+  const [downloadPlugin, setDownloadPlugin] = React.useState<DownloadableTool | null>(null);
   const location = useLocation();
   const { productId } = useParams<{ productId: string }>();
 
@@ -173,7 +181,48 @@ const AVSuite = () => {
                         );
                       })}
                     </div>
-                  </> : product.id === "av-snap" || product.id === "av-shift" ? (
+                  </> : product.id === "av-snap" ? (
+                    <div className="mt-9 flex flex-wrap gap-3">
+                      <Button
+                        size="lg"
+                        id="av-snap-windows-download"
+                        onClick={() => setDownloadPlugin(avSnapWindowsInstaller)}
+                        aria-label="Download AV Snap for Windows (.exe)"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download AV Snap for Windows (.exe)
+                      </Button>
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        asChild
+                      >
+                        <a
+                          href="#av-tools-downloads"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            document.getElementById("av-tools-downloads")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                          }}
+                        >
+                          <Download className="h-4 w-4" />
+                          AV Snap Revit Add-In (AV Tools)
+                          <ArrowRight className="h-4 w-4" />
+                        </a>
+                      </Button>
+                      <Button asChild size="lg" variant="ghost">
+                        <a
+                          href={mailtoInquiry(
+                            `Inquiry: ${product.name}`,
+                            `I'm interested in ${product.name}. Please send pricing, licensing, and technical details.`
+                          )}
+                        >
+                          <Mail className="h-4 w-4" />
+                          Inquire about {product.name}
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </a>
+                      </Button>
+                    </div>
+                  ) : product.id === "av-shift" ? (
                     <div className="mt-9 flex flex-wrap gap-3">
                       <Button
                         size="lg"

@@ -99,9 +99,9 @@ export const routeSeoList: RouteSeo[] = [
   },
   {
     path: "/av-suite/av-snap",
-    title: "AV Snap — Automated Point Cloud & Model Alignment + Free Revit Add-In | Artificial Vision",
+    title: "AV Snap — Free Point Cloud & Model Alignment for Windows + Revit Add-In | Artificial Vision",
     description:
-      "Align point clouds and models without survey control. Explore the AV Snap desktop studio and download the free native Revit 2024–current AV Snap add-in under AV Tools.",
+      "Align point clouds and models without survey control. Download the free AV Snap Windows x64 installer (.exe) and the free native Revit 2024–current AV Snap add-in under AV Tools.",
     schemaType: "SoftwareApplication",
     applicationCategory: "DesignApplication",
   },

@@ -40,7 +40,12 @@ const ToolDownloadDialog = ({ open, onOpenChange, toolId, toolName, downloadUrl,
       setBusy(false);
     }
     const a = document.createElement("a");
-    a.href = downloadUrl; a.download = downloadFileName ?? ""; document.body.appendChild(a); a.click(); a.remove();
+    a.href = downloadUrl;
+    a.download = downloadFileName ?? "";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
     onOpenChange(false);
   };
 
