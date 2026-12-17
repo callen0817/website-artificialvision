@@ -13,7 +13,6 @@ import NotFound from "./pages/NotFound";
 import Synthesis from "./pages/Synthesis";
 import AVScan from "./pages/AVScan";
 import Insights from "./pages/Insights";
-import HistoryAdmin from "./pages/Admin";
 import PlatformAdmin from "./pages/PlatformAdmin";
 import ComingSoonProduct from "./pages/ComingSoonProduct";
 import { avSortProduct, avShiftProduct } from "./data/avSortShift";
@@ -60,7 +59,7 @@ export const AppContent = () => {
         <Route path="/av-sort" element={<ComingSoonProduct product={avSortProduct} />} />
         <Route path="/av-shift" element={<ComingSoonProduct product={avShiftProduct} />} />
         <Route path="/admin" element={<PlatformAdmin />} />
-        <Route path="/admin/history" element={<HistoryAdmin />} />
+        <Route path="/admin/history" element={<PlatformAdmin />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
