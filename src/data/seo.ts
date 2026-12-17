@@ -141,15 +141,15 @@ export const routeSeoList: RouteSeo[] = [
     path: "/av-suite/av-shift",
     title: "AV Shift in AV Suite — Point Clouds & Drawings to Models | Artificial Vision",
     description:
-      "Overview of AV Shift within AV Suite: AI-assisted interpretation of point clouds and technical drawings into structured 3D models and BIM-ready workflows, plus the free AV Shift Revit 2024–current add-in under AV Tools.",
+      "Overview of AV Shift within AV Suite: AI-assisted interpretation of point clouds and technical drawings into structured 3D models and BIM-ready workflows.",
     schemaType: "SoftwareApplication",
     applicationCategory: "DesignApplication",
   },
   {
     path: "/av-suite/av-tools",
-    title: "AV Tools — Free Revit 2024–Current Ribbon & Add-Ins (NF Xplode, AV Snap, AV Shift) | Artificial Vision",
+    title: "AV Tools — Free Revit 2024–Current Ribbon & Add-Ins (NF Xplode, AV Snap) | Artificial Vision",
     description:
-      "Download free native C# add-ins for Autodesk Revit 2024–current in the shared AV Tools ribbon, including NF Xplode for nested families and AV Snap for two-way scan-to-BIM alignment, and AV Shift for point cloud transformation and Scan-to-BIM.",
+      "Download free native C# add-ins for Autodesk Revit 2024–current in the shared AV Tools ribbon, including NF Xplode for nested families and AV Snap for two-way scan-to-BIM alignment.",
     schemaType: "SoftwareApplication",
     applicationCategory: "DesignApplication",
   },

@@ -142,7 +142,7 @@ const AVSuite = () => {
                     </dl>
                     <div
                       id="av-tools-downloads"
-                      className="scroll-mt-24 mt-8 grid border-t border-l border-border bg-background grid-cols-2 sm:grid-cols-3"
+                      className="scroll-mt-24 mt-8 grid border-t border-l border-border bg-background grid-cols-2"
                       aria-label="Revit plugin downloads"
                     >
                       {revitPlugins.map(plugin => {
@@ -210,37 +210,6 @@ const AVSuite = () => {
                         </a>
                       </Button>
                       <Button asChild size="lg" variant="ghost">
-                        <a
-                          href={mailtoInquiry(
-                            `Inquiry: ${product.name}`,
-                            `I'm interested in ${product.name}. Please send pricing, licensing, and technical details.`
-                          )}
-                        >
-                          <Mail className="h-4 w-4" />
-                          Inquire about {product.name}
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </a>
-                      </Button>
-                    </div>
-                  ) : product.id === "av-shift" ? (
-                    <div className="mt-9 flex flex-wrap gap-3">
-                      <Button
-                        size="lg"
-                        asChild
-                      >
-                        <a
-                          href="#av-tools-downloads"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            document.getElementById("av-tools-downloads")?.scrollIntoView({ behavior: "smooth", block: "center" });
-                          }}
-                        >
-                          <Download className="h-4 w-4" />
-                          Download {product.name} Revit Add-In
-                          <ArrowRight className="h-4 w-4" />
-                        </a>
-                      </Button>
-                      <Button asChild size="lg" variant="outline">
                         <a
                           href={mailtoInquiry(
                             `Inquiry: ${product.name}`,
