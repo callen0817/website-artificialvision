@@ -4,7 +4,7 @@ import { avToolsProduct, revitPlugins } from "./avTools";
 const nfXplodePath = new URL("../assets/nf-xplode-download.zip", import.meta.url);
 const avSnapPath = new URL("../assets/av-snap-revit-download.zip", import.meta.url);
 
-test("AV Tools offers free NF Xplode and AV Snap Revit 2024-current add-ins", () => {
+test("AV Tools offers all three Revit 2024-current add-ins for free", () => {
   expect(revitPlugins.map((plugin) => plugin.id)).toEqual(["nf-xplode", "av-snap-revit", "av-shift-revit"]);
   for (const plugin of revitPlugins) {
     expect(plugin.price).toBe(0);
@@ -13,7 +13,7 @@ test("AV Tools offers free NF Xplode and AV Snap Revit 2024-current add-ins", ()
   expect(avToolsProduct.description).toContain("Revit 2024");
 });
 
-test("NF Xplode and AV Snap download supplied repository ZIP archives", async () => {
+test("All three Revit tools download supplied repository ZIP archives", async () => {
   const nfXplode = revitPlugins.find((plugin) => plugin.id === "nf-xplode");
   const avSnap = revitPlugins.find((plugin) => plugin.id === "av-snap-revit");
 
@@ -30,4 +30,14 @@ test("NF Xplode and AV Snap download supplied repository ZIP archives", async ()
   const shiftFile = Bun.file(new URL("../assets/av-shift-revit-download.zip", import.meta.url));
   expect(shiftPlugin?.downloadUrl).toBe(shiftFile.name ? new URL("../assets/av-shift-revit-download.zip", import.meta.url).href : "");
   expect(await shiftFile.exists()).toBe(true);
+});
+
+test("every available add-in has a matching AV Tools reporting product and database probe", async () => {
+  const catalog = await Bun.file(new URL("../../scripts/register-av-tools.sql", import.meta.url)).text();
+  const probe = await Bun.file(new URL("../../scripts/check-av-tools.sql", import.meta.url)).text();
+  for (const plugin of revitPlugins.filter(p => p.downloadUrl)) {
+    const seed = catalog.split("\n").find(line => line.includes("('" + plugin.id + "',"));
+    expect(seed).toContain("'av-tools'");
+    expect(probe).toContain("'" + plugin.id + "'");
+  }
 });
