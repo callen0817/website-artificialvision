@@ -240,7 +240,7 @@ function RegistryReports({ section, session, data, refresh }: ReportProps) {
       </div>}
 
       {section === "finance" && <div className="mt-6 space-y-6">
-        <p className="text-sm text-muted-foreground">These records feed the overview and product reports. Platform entries and payments are separate. Record each transaction only once.</p>
+        <p className="text-sm text-muted-foreground">Signed in as {session.user.email}. This ledger feeds the overview and product reports. Platform entries and payments are separate. Record each transaction only once.</p>
         <form onSubmit={addEntry} className="grid grid-cols-1 gap-3 border border-border p-5 sm:grid-cols-3 lg:grid-cols-5">
           <select name="type" aria-label="Ledger entry type" required className="min-w-0 h-10 border border-input bg-background px-3 text-sm"><option value="revenue">Revenue</option><option value="refund">Refund</option><option value="direct_cost">Direct cost</option><option value="hardware_cost">Hardware cost</option><option value="operating_expense">Operating expense</option><option value="development_investment">Development investment</option></select>
           <select name="sub" aria-label="Ledger category" className="min-w-0 h-10 border border-input bg-background px-3 text-sm"><option value="">Category…</option>{["AI app-builder development credits","Other coding-assistant credits","AI development inference","Testing AI","Third-party development","Human engineering","AI provider","Hosting","Storage","Software subscriptions","BOM/components","Prototype","Manufacturing","Assembly","Shipping/fulfillment","Inventory","Warranty/returns","Shared overhead"].map(s => <option key={s}>{s}</option>)}</select>
