@@ -1,37 +1,33 @@
 import { useCallback, useEffect, useState } from "react";
-import type { Database } from "@/integrations/supabase/types";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
 // These records have their own admin role and MFA. A platform grant never
 // authorizes registry queries, and the two clients never exchange credentials.
-async function readReports() {
-  const results = await Promise.all([
-    supabase.from("products").select("*").order("name"),
-    supabase.from("customers").select("*").order("created_at", { ascending: false }),
-    supabase.from("download_events").select("*").order("created_at", { ascending: false }),
-    supabase.from("financial_entries").select("*").order("accrual_date", { ascending: false }),
-    supabase.from("product_memberships").select("*"),
-    readUsage(),
-  ]);
-  for (const result of results) if (result.error) throw result.error;
-  const [products, customers, events, fin, memberships, ai] = results;
-  return {
-    products: products.data ?? [], customers: customers.data ?? [],
-    events: events.data ?? [], fin: fin.data ?? [],
-    memberships: memberships.data ?? [], ai: ai.data,
-  };
+// Read beyond the API's first page. Break timestamp ties consistently so
+// two requests created at the same instant cannot swap pages.
+async function readPages<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>) {
+  const rows: T[] = [];
+  const size = 1000;
+  for (let offset = 0; ; offset += size) {
+    const { data, error } = await page(offset, offset + size - 1);
+    if (error) throw error;
+    if (!data) throw new Error("Missing report data");
+    rows.push(...data);
+    if (data.length < size) return rows;
+  }
 }
 
-async function readUsage() {
-  const rows: Database["public"]["Tables"]["runtime_ai_usage"]["Row"][] = [];
-  for (let offset = 0; ; offset += 1000) {
-    const { data, error } = await supabase.from("runtime_ai_usage").select("*")
-      .order("created_at", { ascending: false }).order("id").range(offset, offset + 999);
-    if (error) throw error;
-    rows.push(...data);
-    if (data.length < 1000) return { data: rows, error: null };
-  }
+async function readReports() {
+  const [products, customers, events, fin, memberships, ai] = await Promise.all([
+    readPages((a,b) => supabase.from("products").select("*").order("name").order("id").range(a,b)),
+    readPages((a,b) => supabase.from("customers").select("*").order("created_at", { ascending: false }).order("id").range(a,b)),
+    readPages((a,b) => supabase.from("download_events").select("*").order("created_at", { ascending: false }).order("id").range(a,b)),
+    readPages((a,b) => supabase.from("financial_entries").select("*").order("accrual_date", { ascending: false }).order("id").range(a,b)),
+    readPages((a,b) => supabase.from("product_memberships").select("*").order("started_at", { ascending: false }).order("id").range(a,b)),
+    readPages((a,b) => supabase.from("runtime_ai_usage").select("*").order("created_at", { ascending: false }).order("id").range(a,b)),
+  ]);
+  return { products, customers, events, fin, memberships, ai };
 }
 
 export type ReportData = Awaited<ReturnType<typeof readReports>>;

@@ -130,3 +130,18 @@ test("All Time combines all users across all recorded dates, independent of the 
   expect(s.reduce((sum, r) => sum + r.tokens, 0)).toBe(1500);
   expect(usageSeries(rows.filter(r => r.customer_id === "a"), "2020-01-01", "all")[0].credits).toBe(100);
 });
+
+
+test("download-only customers appear for AV Tools and individual add-ins without a membership", () => {
+  const catalog = [...products, ...["av-snap-revit", "av-shift-revit"].map(id => ({
+    id, name: id, parent_product_id: "av-tools", classification: "software",
+  }))];
+  const requests = ["av-snap-revit", "av-shift-revit", "nf-xplode", "av-shift-revit"].map((product_id, i) => ({
+    id: String(i), customer_id: "downloader", product_id, created_at: "2026-12-16T12:00:00Z",
+  }));
+  const ids = scopeIds(catalog, "av-tools");
+  expect(downloadStats(requests, ids)).toEqual({ downloads: 4, uniqueDownloaders: 1, repeatDownloads: 3 });
+  expect([...customerProductIds("downloader", [[], requests], ids)]).toEqual(["av-snap-revit", "av-shift-revit", "nf-xplode"]);
+  expect(downloadStats(requests, scopeIds(catalog, "av-shift-revit")).downloads).toBe(2);
+  expect(downloadStats(requests, scopeIds(catalog, "av-shift")).downloads).toBe(0);
+});

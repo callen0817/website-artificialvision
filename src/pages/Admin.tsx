@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { scopeIds, downloadStats, financialSummary, customerProductIds, customerLifecycle, customerJoinedAt, overviewUsers, type Membership, type DatedAiRow, type Product, type DownloadEvent, type FinEntry } from "@/lib/adminMetrics";
+import { scopeIds, downloadStats, financialSummary, customerProductIds, customerLifecycle, customerJoinedAt, overviewUsers, type Membership, type DatedAiRow, type Product, type FinEntry } from "@/lib/adminMetrics";
 
 const AiUsagePanel = lazy(() => import("@/components/admin/AiUsagePanel"));
 
@@ -127,12 +127,13 @@ function RegistryReports({ section, session, data, refresh }: ReportProps) {
   const [filter, setFilter] = useState("all");
   const [from, setFrom] = useState(""); const [to, setTo] = useState("");
   const [search, setSearch] = useState("");
+  const [downloadSearch, setDownloadSearch] = useState("");
   const [lifecycle, setLifecycle] = useState("all");
   const [selected, setSelected] = useState<Row | null>(null);
 
   const inRange = (d: string) => (!from || d >= from) && (!to || d.slice(0, 10) <= to);
   const ids = useMemo(() => scopeIds(products as Product[], filter), [products, filter]);
-  const scopedEvents = events.filter(e => inRange(e.created_at)) as DownloadEvent[];
+  const scopedEvents = events.filter(e => inRange(e.created_at));
   const scopedFin = fin.filter(e => inRange(e.accrual_date)) as FinEntry[];
   const dl = downloadStats(scopedEvents, ids);
   const fs = financialSummary(scopedFin, filter === "all" ? null : ids);
@@ -166,6 +167,10 @@ function RegistryReports({ section, session, data, refresh }: ReportProps) {
   };
 
   const productName = (id: string) => products.find(p => p.id === id)?.name ?? id;
+  const customerEmail = useMemo(() => new Map(customers.map(c => [c.id, c.email])), [customers]);
+  const downloads = scopedEvents.filter(e => ids.has(e.product_id) &&
+    [customerEmail.get(e.customer_id), e.name_at_download, e.company_at_download, productName(e.product_id)]
+      .join(" ").toLowerCase().includes(downloadSearch.trim().toLowerCase()));
   const inScopeFin = (e: Row) => filter === "all" || (e.product_id ? ids.has(e.product_id) : false);
   const scopedFinRows = fin.filter(e => inRange(e.accrual_date) && inScopeFin(e));
   const customerProducts = (customerId: string) => customerProductIds(customerId, [memberships, events, fin, ai] as { customer_id: string | null; product_id: string | null }[][], ids);
@@ -178,6 +183,12 @@ function RegistryReports({ section, session, data, refresh }: ReportProps) {
     return { ...c, joined_at: customerJoinedAt(c as { id: string; created_at: string }, memberships as Membership[], ids, filter === "all"), lifecycle: customerLifecycle(c.id, memberships as Membership[], ids), company: c.company || "Not provided", products: [...customerProducts(c.id)].map(productName).join(", ") || "—", downloads: ce.length, payments: s.revenue, refunds: s.refunds, net: s.netRevenue, direct: s.direct, contribution: s.netRevenue - s.direct, hasFin: s.hasData };
   };
 
+  const latestRecords = [
+    ["New customer", customers[0]?.created_at],
+    ["Download request", events[0]?.created_at],
+    ["App membership", memberships[0]?.started_at],
+    ["AI usage", ai[0]?.created_at],
+  ] as const;
   const showDates = ["overview", "products", "downloads", "finance"].includes(section);
   const heading: Record<string, string> = {
     overview: "Product reports", products: "Product performance", customers: "Customers",
@@ -201,6 +212,15 @@ function RegistryReports({ section, session, data, refresh }: ReportProps) {
         </div>
       </div>
       {section === "overview" && <div className="mt-6">
+        <div className="mb-5 rounded-lg border p-4">
+          <h3 className="text-sm font-medium">Latest records across all products</h3>
+          <dl className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {latestRecords.map(([label, date]) => <div key={label}>
+              <dt className="label-mono text-muted-foreground">{label}</dt>
+              <dd className="mt-1 text-sm">{date ? <time dateTime={date}>{new Date(date).toLocaleString(undefined, {dateStyle:"medium",timeStyle:"short"})}</time> : "None recorded"}</dd>
+            </div>)}
+          </dl>
+        </div>
         <p className="mb-4 text-sm text-muted-foreground">{fs.hasData ? (fs.allVerified ? "All ledger records verified." : "Some ledger records are unverified.") : "No ledger records in this range."} Financial totals use the reporting ledger only. They exclude live orders and platform entries.</p>
         <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           <Stat label={`${scopeLabel} unique users`} value={userStats.unique} /><Stat label={`${scopeLabel} paying users`} value={userStats.paying} /><Stat label={`${scopeLabel} free users`} value={userStats.free} /><Stat label={`${scopeLabel} active (30 days)`} value={userStats.active} />
@@ -220,7 +240,7 @@ function RegistryReports({ section, session, data, refresh }: ReportProps) {
       {section === "customers" && <div className="mt-6">
         <div className="mb-4 flex flex-wrap gap-2"><select aria-label="Customer status" className="h-10 border border-input bg-background px-3 text-sm" value={lifecycle} onChange={e => setLifecycle(e.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="archived">Deleted / archived</option><option value="unknown">Unknown status</option></select><Input placeholder="Search name, email or company" value={search} onChange={e => setSearch(e.target.value)} className="max-w-sm" /><Button variant="outline" onClick={() => exportCsv("av-customers", filteredCustomers.map(custRow).map(({ hasFin, ...r }) => r))}>Export CSV</Button></div>
         <div className="border border-border"><Table><TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Email</TableHead><TableHead>Company</TableHead><TableHead>Products</TableHead><TableHead>Date joined</TableHead><TableHead>Status</TableHead><TableHead>Subscription</TableHead><TableHead>Payments</TableHead><TableHead>Refunds</TableHead><TableHead>Net revenue</TableHead><TableHead>Contribution</TableHead><TableHead>Last activity</TableHead></TableRow></TableHeader>
-          <TableBody>{filteredCustomers.length === 0 ? <TableRow><TableCell colSpan={12} className="text-muted-foreground">No customers yet.</TableCell></TableRow> : filteredCustomers.map(custRow).map(c => (
+          <TableBody>{filteredCustomers.length === 0 ? <TableRow><TableCell colSpan={12} className="text-muted-foreground">No matching customers.</TableCell></TableRow> : filteredCustomers.map(custRow).map(c => (
             <Fragment key={c.id}>
             <TableRow className="cursor-pointer" data-state={selected?.id === c.id ? "selected" : undefined} onClick={() => setSelected(selected?.id === c.id ? null : c)}><TableCell><Button variant="link" className="h-auto whitespace-normal p-0 text-left" aria-expanded={selected?.id === c.id} aria-controls={`customer-${c.id}-details`}>{c.name || c.email}</Button></TableCell><TableCell>{c.email}</TableCell><TableCell>{c.company}</TableCell><TableCell>{c.products}</TableCell><TableCell>{c.joined_at ? new Date(c.joined_at).toLocaleDateString() : "Unknown"}</TableCell><TableCell>{c.lifecycle === "archived" ? "Deleted / archived" : c.lifecycle === "active" ? "Active" : "Unknown"}</TableCell><TableCell>Unknown</TableCell><TableCell>{money(c.payments, c.hasFin)}</TableCell><TableCell>{money(c.refunds, c.hasFin)}</TableCell><TableCell>{money(c.net, c.hasFin)}</TableCell><TableCell>{money(c.contribution, c.hasFin)}</TableCell><TableCell>{c.last_activity_at ? new Date(c.last_activity_at).toLocaleDateString() : "—"}</TableCell></TableRow>
         {selected?.id === c.id && <TableRow><TableCell colSpan={12} className="bg-muted/30 p-0"><div id={`customer-${c.id}-details`} className="p-6"><div className="flex justify-between"><h2 className="font-display text-2xl">{selected.name}</h2><Button variant="ghost" onClick={() => setSelected(null)}>Close</Button></div>
@@ -233,10 +253,15 @@ function RegistryReports({ section, session, data, refresh }: ReportProps) {
       </div>}
 
       {section === "downloads" && <div className="mt-6">
+        <p className="mb-4 text-sm text-muted-foreground">Each saved request counts once. Repeat requests use the same customer email. A request does not confirm the file finished downloading.</p>
         <div className="mb-4 grid gap-px border border-border bg-border sm:grid-cols-3"><Stat label="Downloads" value={dl.downloads} /><Stat label="Unique downloaders" value={dl.uniqueDownloaders} /><Stat label="Repeat downloads" value={dl.repeatDownloads} /></div>
-        <Button variant="outline" className="mb-4" onClick={() => exportCsv("av-downloads", scopedEvents.filter(e => ids.has(e.product_id)).map((e: Row) => ({ date: e.created_at, product: productName(e.product_id), name: e.name_at_download, company: e.company_at_download, email: customers.find(c => c.id === e.customer_id)?.email, version: e.version ?? "Unknown", status: e.status, source: e.source })))}>Export CSV</Button>
-        <div className="border border-border"><Table><TableHeader><TableRow><TableHead>Date</TableHead><TableHead>Product</TableHead><TableHead>Name</TableHead><TableHead>Company</TableHead><TableHead>Email</TableHead><TableHead>Version</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
-          <TableBody>{scopedEvents.filter(e => ids.has(e.product_id)).map((e: Row) => <TableRow key={e.id}><TableCell>{new Date(e.created_at).toLocaleString()}</TableCell><TableCell>{productName(e.product_id)}</TableCell><TableCell>{e.name_at_download}</TableCell><TableCell>{e.company_at_download}</TableCell><TableCell>{customers.find(c => c.id === e.customer_id)?.email}</TableCell><TableCell>{e.version ?? "Unknown"}</TableCell><TableCell>{e.status}</TableCell></TableRow>)}</TableBody></Table></div>
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <Input className="max-w-sm" type="search" placeholder="Search email, name, company or tool" aria-label="Search downloads" value={downloadSearch} onChange={e => setDownloadSearch(e.target.value)} />
+          <span className="text-sm text-muted-foreground">{downloads.length} of {dl.downloads} requests</span>
+          <Button variant="outline" disabled={!downloads.length} onClick={() => exportCsv("av-downloads", downloads.map((e: Row) => ({ date: e.created_at, product: productName(e.product_id), name: e.name_at_download, company: e.company_at_download, email: customerEmail.get(e.customer_id), version: e.version ?? "Unknown", status: e.status, source: e.source })))}>Export CSV</Button>
+        </div>
+        <div className="border border-border"><Table><TableHeader><TableRow><TableHead>Date</TableHead><TableHead>Product</TableHead><TableHead>Name</TableHead><TableHead>Company</TableHead><TableHead>Email</TableHead><TableHead>Version</TableHead><TableHead>Status</TableHead><TableHead>Source</TableHead></TableRow></TableHeader>
+          <TableBody>{!downloads.length && <TableRow><TableCell colSpan={8}>No matching download requests.</TableCell></TableRow>}{downloads.map((e: Row) => <TableRow key={e.id}><TableCell>{new Date(e.created_at).toLocaleString()}</TableCell><TableCell>{productName(e.product_id)}</TableCell><TableCell>{e.name_at_download}</TableCell><TableCell>{e.company_at_download}</TableCell><TableCell>{customerEmail.get(e.customer_id)}</TableCell><TableCell>{e.version ?? "Unknown"}</TableCell><TableCell>{e.status}</TableCell><TableCell>{e.source ?? "—"}</TableCell></TableRow>)}</TableBody></Table></div>
       </div>}
 
       {section === "finance" && <div className="mt-6 space-y-6">
